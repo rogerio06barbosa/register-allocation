@@ -1,0 +1,7 @@
+# ninja log v6
+1	739	1778627014112094125	CMakeFiles/registerAlloc.dir/code/src/main.cpp.o	83468904f01c7144
+1	1518	1778627014112399877	CMakeFiles/registerAlloc.dir/code/src/Web.cpp.o	1059aa5833d938eb
+1	2049	1778627014112536628	CMakeFiles/registerAlloc.dir/code/src/Parser.cpp.o	cd4f5ba03aae875c
+6	373	1778627078926250271	CMakeFiles/registerAlloc.dir/code/src/Menu.cpp.o	433ed74f8bb18f44
+6	436	1778627078925934643	CMakeFiles/registerAlloc.dir/code/src/RegisterAllocator.cpp.o	c4162be7863cb18c
+437	466	1778627079356363556	registerAlloc	3aa5dfe342f7a6b6
