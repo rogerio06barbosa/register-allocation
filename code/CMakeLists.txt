@@ -17,4 +17,7 @@ add_executable(Program
         source/BasicBlock.cpp
         include/Web.h
         source/Web.cpp
+        include/parser.h
+        source/parser.cpp
+        source/main.cpp
 )
