@@ -9,6 +9,7 @@
 #include <queue>
 #include <limits>
 #include <algorithm>
+#include <string>
 
 template <class T>
 class Edge;
@@ -142,6 +143,28 @@ public:
      */
     void removeOutgoingEdges();
 
+    // CHANGES FOR PROJ2
+    /**
+     * @brief Gets the color value of the current vertex.
+     */
+    int getColor();
+
+    /**
+     * @brief Sets the color for the current vertex.
+     */
+    void setColor(int color);
+
+    // CHANGES FOR PROJ2
+    /**
+     * @brief Checks if vertex is removed.
+     */
+    bool isRemoved();
+
+    /**
+     * @brief Removes the vertex.
+     */
+    void setRemoved(bool removed);
+
 protected:
     T info;                              ///< Information stored in the vertex.
     std::vector<Edge<T> *> adj;          ///< List of outgoing edges.
@@ -152,6 +175,9 @@ protected:
     unsigned int indegree;               ///< In-degree, used by topological sort.
     double dist = 0;                     ///< Distance, used by shortest path algorithms.
     Edge<T> *path = nullptr;            ///< Path edge used for path reconstruction.
+    // CHANGES FOR PROJ2
+    int color = -1;
+    bool removed = false;
 
     std::vector<Edge<T> *> incoming;    ///< List of incoming edges.
 
@@ -501,6 +527,27 @@ void Vertex<T>::deleteEdge(Edge<T> *edge) {
         }
     }
     delete edge;
+}
+
+// CHANGES FOR PROJ2
+template <class T>
+int Vertex<T>::getColor() {
+    return this->color;
+}
+
+template <class T>
+void Vertex<T>::setColor(int color) {
+    this->color = color;
+}
+
+template <class T>
+bool Vertex<T>::isRemoved() {
+    return this->removed;
+}
+
+template <class T>
+void Vertex<T>::setRemoved(bool removed) {
+    this->removed = removed;
 }
 
 /********************** Edge  ****************************/
