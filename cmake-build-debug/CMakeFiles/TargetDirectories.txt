@@ -1,3 +1,0 @@
-/Users/goncaloazevedo/Desktop/DA/projeto2/DA2026_PRJ2_T07_G01/cmake-build-debug/CMakeFiles/registerAlloc.dir
-/Users/goncaloazevedo/Desktop/DA/projeto2/DA2026_PRJ2_T07_G01/cmake-build-debug/CMakeFiles/edit_cache.dir
-/Users/goncaloazevedo/Desktop/DA/projeto2/DA2026_PRJ2_T07_G01/cmake-build-debug/CMakeFiles/rebuild_cache.dir
