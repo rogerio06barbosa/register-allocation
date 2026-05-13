@@ -15,6 +15,4 @@ add_executable(Program
         source/CFG.cpp
         include/BasicBlock.h
         source/BasicBlock.cpp
-        include/Web.h
-        source/Web.cpp
 )
