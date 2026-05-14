@@ -36,8 +36,17 @@ int greedyGraphColoringAlgorithm(Graph<T> *g, int n) {
 
 		if (!spill) {
 			for (auto v : g->getVertexSet()) {
-				
+				if (!v->isRemoved()) {
+					v->setRemoved(true);
 
+					for (auto& edge : v->getAdj()) {
+						auto neighbor = edge.getDest();
+						neighbor->setIndegree(neighbor->getIndegree() - 1);
+					}
+
+					nodes_remaining--;
+					break;
+				}
 			}
 		}
 	}
@@ -45,18 +54,19 @@ int greedyGraphColoringAlgorithm(Graph<T> *g, int n) {
 	while (!s.empty()) {
 		Vertex<T> *v = s.top();
 		s.pop();
-		int v_color = 0;
+		int curr_color = 0;
+		bool color_found = false;
 
-		while (v->getColor() != -1) {
+		while (!color_found && curr_color < n) {
 			for (auto e : v->getAdj()) {
 				Vertex<T> *w = e->getDest();
 
-				if (v_color == w->getColor()) {
-					v_color++;
+				if (curr_color == w->getColor()) {
+					curr_color++;
 					continue;
 				}
 
-				v->setColor(v_color);
+				v->setColor(curr_color);
 			}
 		}
 	}

@@ -176,7 +176,7 @@ protected:
     double dist = 0;                     ///< Distance, used by shortest path algorithms.
     Edge<T> *path = nullptr;            ///< Path edge used for path reconstruction.
     // CHANGES FOR PROJ2
-    int color = -1;
+    int color = -1;     // Initialize with M
     bool removed = false;
 
     std::vector<Edge<T> *> incoming;    ///< List of incoming edges.
