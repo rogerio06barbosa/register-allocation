@@ -248,6 +248,54 @@ source/interferenceGraph.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\Program.dir\build.make CMakeFiles/Program.dir/source/interferenceGraph.cpp.s
 .PHONY : source/interferenceGraph.cpp.s
 
+source/main.obj: source/main.cpp.obj
+.PHONY : source/main.obj
+
+# target to build an object file
+source/main.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\Program.dir\build.make CMakeFiles/Program.dir/source/main.cpp.obj
+.PHONY : source/main.cpp.obj
+
+source/main.i: source/main.cpp.i
+.PHONY : source/main.i
+
+# target to preprocess a source file
+source/main.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\Program.dir\build.make CMakeFiles/Program.dir/source/main.cpp.i
+.PHONY : source/main.cpp.i
+
+source/main.s: source/main.cpp.s
+.PHONY : source/main.s
+
+# target to generate assembly for a file
+source/main.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\Program.dir\build.make CMakeFiles/Program.dir/source/main.cpp.s
+.PHONY : source/main.cpp.s
+
+source/parser.obj: source/parser.cpp.obj
+.PHONY : source/parser.obj
+
+# target to build an object file
+source/parser.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\Program.dir\build.make CMakeFiles/Program.dir/source/parser.cpp.obj
+.PHONY : source/parser.cpp.obj
+
+source/parser.i: source/parser.cpp.i
+.PHONY : source/parser.i
+
+# target to preprocess a source file
+source/parser.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\Program.dir\build.make CMakeFiles/Program.dir/source/parser.cpp.i
+.PHONY : source/parser.cpp.i
+
+source/parser.s: source/parser.cpp.s
+.PHONY : source/parser.s
+
+# target to generate assembly for a file
+source/parser.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\Program.dir\build.make CMakeFiles/Program.dir/source/parser.cpp.s
+.PHONY : source/parser.cpp.s
+
 # Help Target
 help:
 	@echo The following are some of the valid targets for this Makefile:
@@ -272,6 +320,12 @@ help:
 	@echo ... source/interferenceGraph.obj
 	@echo ... source/interferenceGraph.i
 	@echo ... source/interferenceGraph.s
+	@echo ... source/main.obj
+	@echo ... source/main.i
+	@echo ... source/main.s
+	@echo ... source/parser.obj
+	@echo ... source/parser.i
+	@echo ... source/parser.s
 .PHONY : help
 
 

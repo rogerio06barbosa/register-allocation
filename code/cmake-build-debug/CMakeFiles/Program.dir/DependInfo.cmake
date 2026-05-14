@@ -13,6 +13,8 @@ set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "C:/Users/roger/Desktop/FEUP/DA/DA2026_PRJ2_T07_G01/code/source/RegisterAllocator.cpp" "CMakeFiles/Program.dir/source/RegisterAllocator.cpp.obj" "gcc" "CMakeFiles/Program.dir/source/RegisterAllocator.cpp.obj.d"
   "C:/Users/roger/Desktop/FEUP/DA/DA2026_PRJ2_T07_G01/code/source/algorithms/graphColoring.cpp" "CMakeFiles/Program.dir/source/algorithms/graphColoring.cpp.obj" "gcc" "CMakeFiles/Program.dir/source/algorithms/graphColoring.cpp.obj.d"
   "C:/Users/roger/Desktop/FEUP/DA/DA2026_PRJ2_T07_G01/code/source/interferenceGraph.cpp" "CMakeFiles/Program.dir/source/interferenceGraph.cpp.obj" "gcc" "CMakeFiles/Program.dir/source/interferenceGraph.cpp.obj.d"
+  "C:/Users/roger/Desktop/FEUP/DA/DA2026_PRJ2_T07_G01/code/source/main.cpp" "CMakeFiles/Program.dir/source/main.cpp.obj" "gcc" "CMakeFiles/Program.dir/source/main.cpp.obj.d"
+  "C:/Users/roger/Desktop/FEUP/DA/DA2026_PRJ2_T07_G01/code/source/parser.cpp" "CMakeFiles/Program.dir/source/parser.cpp.obj" "gcc" "CMakeFiles/Program.dir/source/parser.cpp.obj.d"
   )
 
 # Targets to which this target links which contain Fortran sources.

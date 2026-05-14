@@ -8,16 +8,28 @@
 #include <string>
 #include <vector>
 
-struct Instruction {
-    int line;
-    std::string var;
+using namespace std;
+
+struct LiveRange {
+    vector<int> lines;
     bool beginLive;
     bool endLive;
+};
+
+struct Variable {
+    string name;
+    vector<LiveRange> liveRanges;
+};
+
+struct Instruction {
+    int line;
+    Variable var;
 
 };
 
 struct BasicBlock {
-    std::vector<Instruction> instructions;
+    int id;
+    vector<Instruction> instructions;
 };
 
 Instruction getInstruction();

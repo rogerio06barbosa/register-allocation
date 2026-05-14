@@ -141,13 +141,43 @@ CMakeFiles/Program.dir/source/BasicBlock.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/Program.dir/source/BasicBlock.cpp.s"
 	C:\PROGRA~1\JETBRA~1\CLION2~1.3\bin\mingw\bin\G__~1.EXE $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\roger\Desktop\FEUP\DA\DA2026_PRJ2_T07_G01\code\source\BasicBlock.cpp -o CMakeFiles\Program.dir\source\BasicBlock.cpp.s
 
+CMakeFiles/Program.dir/source/parser.cpp.obj: CMakeFiles/Program.dir/flags.make
+CMakeFiles/Program.dir/source/parser.cpp.obj: C:/Users/roger/Desktop/FEUP/DA/DA2026_PRJ2_T07_G01/code/source/parser.cpp
+CMakeFiles/Program.dir/source/parser.cpp.obj: CMakeFiles/Program.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\roger\Desktop\FEUP\DA\DA2026_PRJ2_T07_G01\code\cmake-build-debug\CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/Program.dir/source/parser.cpp.obj"
+	C:\PROGRA~1\JETBRA~1\CLION2~1.3\bin\mingw\bin\G__~1.EXE $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/Program.dir/source/parser.cpp.obj -MF CMakeFiles\Program.dir\source\parser.cpp.obj.d -o CMakeFiles\Program.dir\source\parser.cpp.obj -c C:\Users\roger\Desktop\FEUP\DA\DA2026_PRJ2_T07_G01\code\source\parser.cpp
+
+CMakeFiles/Program.dir/source/parser.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/Program.dir/source/parser.cpp.i"
+	C:\PROGRA~1\JETBRA~1\CLION2~1.3\bin\mingw\bin\G__~1.EXE $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\roger\Desktop\FEUP\DA\DA2026_PRJ2_T07_G01\code\source\parser.cpp > CMakeFiles\Program.dir\source\parser.cpp.i
+
+CMakeFiles/Program.dir/source/parser.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/Program.dir/source/parser.cpp.s"
+	C:\PROGRA~1\JETBRA~1\CLION2~1.3\bin\mingw\bin\G__~1.EXE $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\roger\Desktop\FEUP\DA\DA2026_PRJ2_T07_G01\code\source\parser.cpp -o CMakeFiles\Program.dir\source\parser.cpp.s
+
+CMakeFiles/Program.dir/source/main.cpp.obj: CMakeFiles/Program.dir/flags.make
+CMakeFiles/Program.dir/source/main.cpp.obj: C:/Users/roger/Desktop/FEUP/DA/DA2026_PRJ2_T07_G01/code/source/main.cpp
+CMakeFiles/Program.dir/source/main.cpp.obj: CMakeFiles/Program.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=C:\Users\roger\Desktop\FEUP\DA\DA2026_PRJ2_T07_G01\code\cmake-build-debug\CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/Program.dir/source/main.cpp.obj"
+	C:\PROGRA~1\JETBRA~1\CLION2~1.3\bin\mingw\bin\G__~1.EXE $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/Program.dir/source/main.cpp.obj -MF CMakeFiles\Program.dir\source\main.cpp.obj.d -o CMakeFiles\Program.dir\source\main.cpp.obj -c C:\Users\roger\Desktop\FEUP\DA\DA2026_PRJ2_T07_G01\code\source\main.cpp
+
+CMakeFiles/Program.dir/source/main.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/Program.dir/source/main.cpp.i"
+	C:\PROGRA~1\JETBRA~1\CLION2~1.3\bin\mingw\bin\G__~1.EXE $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E C:\Users\roger\Desktop\FEUP\DA\DA2026_PRJ2_T07_G01\code\source\main.cpp > CMakeFiles\Program.dir\source\main.cpp.i
+
+CMakeFiles/Program.dir/source/main.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/Program.dir/source/main.cpp.s"
+	C:\PROGRA~1\JETBRA~1\CLION2~1.3\bin\mingw\bin\G__~1.EXE $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S C:\Users\roger\Desktop\FEUP\DA\DA2026_PRJ2_T07_G01\code\source\main.cpp -o CMakeFiles\Program.dir\source\main.cpp.s
+
 # Object files for target Program
 Program_OBJECTS = \
 "CMakeFiles/Program.dir/source/algorithms/graphColoring.cpp.obj" \
 "CMakeFiles/Program.dir/source/RegisterAllocator.cpp.obj" \
 "CMakeFiles/Program.dir/source/interferenceGraph.cpp.obj" \
 "CMakeFiles/Program.dir/source/CFG.cpp.obj" \
-"CMakeFiles/Program.dir/source/BasicBlock.cpp.obj"
+"CMakeFiles/Program.dir/source/BasicBlock.cpp.obj" \
+"CMakeFiles/Program.dir/source/parser.cpp.obj" \
+"CMakeFiles/Program.dir/source/main.cpp.obj"
 
 # External object files for target Program
 Program_EXTERNAL_OBJECTS =
@@ -157,11 +187,13 @@ Program.exe: CMakeFiles/Program.dir/source/RegisterAllocator.cpp.obj
 Program.exe: CMakeFiles/Program.dir/source/interferenceGraph.cpp.obj
 Program.exe: CMakeFiles/Program.dir/source/CFG.cpp.obj
 Program.exe: CMakeFiles/Program.dir/source/BasicBlock.cpp.obj
+Program.exe: CMakeFiles/Program.dir/source/parser.cpp.obj
+Program.exe: CMakeFiles/Program.dir/source/main.cpp.obj
 Program.exe: CMakeFiles/Program.dir/build.make
 Program.exe: CMakeFiles/Program.dir/linkLibs.rsp
 Program.exe: CMakeFiles/Program.dir/objects1.rsp
 Program.exe: CMakeFiles/Program.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=C:\Users\roger\Desktop\FEUP\DA\DA2026_PRJ2_T07_G01\code\cmake-build-debug\CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Linking CXX executable Program.exe"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=C:\Users\roger\Desktop\FEUP\DA\DA2026_PRJ2_T07_G01\code\cmake-build-debug\CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Linking CXX executable Program.exe"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles\Program.dir\link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.
