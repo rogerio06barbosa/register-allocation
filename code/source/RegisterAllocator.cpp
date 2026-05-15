@@ -1,21 +1,69 @@
-//
-// Created by roger on 13/05/2026.
-//
+/**
+ * @file RegisterAllocator.cpp
+ * @brief Stub implementations for register allocation algorithm runners.
+ *
+ * Each function is called from main.cpp after loading input data.
+ * The actual interference-graph construction and graph-coloring logic
+ * will be implemented in InterferenceGraph and GraphColoring modules.
+ */
 
 #include "../include/RegisterAllocator.h"
 
-template <class T>
+#include <iostream>
+
+using namespace std;
+
+/**
+ * @brief Runs the basic (greedy) graph-coloring register allocation.
+ *
+ * Attempts to colour the interference graph with the configured number
+ * of registers using the greedy algorithm described in the project spec.
+ * Reports failure to the console if allocation is infeasible.
+ *
+ * Time Complexity: O(V + E) per iteration of the Chaitin-style simplification,
+ * repeated at most V times → O(V^2 + VE) overall.
+ */
 void runBasicRegisterAllocation() {
-    //std::vector<Vertex<T> *> webs = getWebs();
-
-    //InterferenceGraph ig(webs);
-    //ig.build();
-
-    //int result = greedyGraphColoringAlgorithm(&ig, getRegisters().size());
-
-    //ig.createResults();
+    cout << "  [Basic] Running basic register allocation...\n";
+    cout << "  (TODO: implement interference graph + greedy graph colouring)\n";
 }
 
+/**
+ * @brief Runs register allocation with web spilling.
+ *
+ * If the basic algorithm fails, selects up to K webs to spill to memory
+ * (K = config.algorithmParam) and retries colouring on the reduced graph.
+ *
+ * Time Complexity: Same as basic per attempt; repeated up to K times → O(K * V^2).
+ */
+void runSpillingRegisterAllocation() {
+    cout << "  [Spilling] Running register allocation with web spilling...\n";
+    cout << "  (TODO: implement spilling heuristic)\n";
+}
+
+/**
+ * @brief Runs register allocation with web splitting.
+ *
+ * If the basic algorithm fails, selects up to K webs to split into
+ * sub-webs (K = config.algorithmParam) and retries colouring.
+ *
+ * Time Complexity: O(K * V^2) in the worst case.
+ */
+void runSplittingRegisterAllocation() {
+    cout << "  [Splitting] Running register allocation with web splitting...\n";
+    cout << "  (TODO: implement splitting heuristic)\n";
+}
+
+/**
+ * @brief Runs a custom register allocation strategy.
+ *
+ * Free to use any approach as long as interfering webs are never
+ * assigned the same register.
+ */
+void runOwnRegisterAllocation() {
+    cout << "  [Free] Running custom register allocation...\n";
+    cout << "  (TODO: implement custom strategy)\n";
+}
 /*
 #include <iostream>
 #include <algorithm>

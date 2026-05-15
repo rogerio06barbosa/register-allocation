@@ -1,5 +1,6 @@
-//
-// Created by roger on 13/05/2026.
-//
+/**
+* @file CFG.cpp
+ * @brief Implementation of Control-Flow Graph helpers.
+ */
 
 #include "../include/CFG.h"
