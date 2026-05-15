@@ -1,38 +1,25 @@
-//
-// Created by roger on 13/05/2026.
-//
+/**
+ * @file RegisterAllocator.cpp
+ * @brief Stub implementations for register allocation algorithm runners.
+ *
+ * Each function is called from main.cpp after loading input data.
+ * The actual interference-graph construction and graph-coloring logic
+ * will be implemented in InterferenceGraph and GraphColoring modules.
+ */
 
 #include "../include/RegisterAllocator.h"
+#include "../include/InterferenceGraph.h"
 
-template <class T>
-void runBasicRegisterAllocation() {
-    //std::vector<Vertex<T> *> webs = getWebs();
-
-    //InterferenceGraph ig(webs);
-    //ig.build();
-
-    //int result = greedyGraphColoringAlgorithm(&ig, getRegisters().size());
-
-    //ig.createResults();
-}
-
-/*
-#include <iostream>
-#include <algorithm>
+#include <fstream>
 
 using namespace std;
 
-RegisterAllocator::RegisterAllocator() {}
+RegisterAllocator::RegisterAllocator() {};
 
-void RegisterAllocator::loadData(const vector<Variable>& vars, const ProgramConfig& cfg) {
+void RegisterAllocator::loadData(const vector<Variable>& vars, const CompilerConfig& cfg) {
     this->variables = vars;
     this->config = cfg;
 }
-
-/**
- * TASK: Build Webs
- * Logic: For each variable, its live ranges are already "fused" by the parser.
- * Each fused LiveRange represents one "Web" (a candidate for a register).
 
 void RegisterAllocator::buildWebs() {
     webs.clear();
@@ -40,9 +27,12 @@ void RegisterAllocator::buildWebs() {
 
     for (const auto& var : variables) {
         for (const auto& range : var.liveRanges) {
-            Web newWeb(webCounter++, var.name);
+            Web newWeb;
+            newWeb.id = webCounter++;
+            newWeb.var = var;
+            newWeb.lr = range;
             for (int line : range.lines) {
-                newWeb.allLines.insert(line);
+                newWeb.lr.lines.insert(line);
             }
             webs.push_back(newWeb);
         }
@@ -50,79 +40,56 @@ void RegisterAllocator::buildWebs() {
     cout << "Built " << webs.size() << " webs from " << variables.size() << " variables." << endl;
 }
 
-/**
- * TASK: Build Interference Graph
- * Logic: Two webs interfere (cannot have the same register) if they share
- * at least one program line number.
-
-void RegisterAllocator::buildInterferenceGraph() {
-    // Initialize a graph where each node is a Web ID
-    interferenceGraph = Graph(webs.size(), false); // false = undirected
-
-    for (size_t i = 0; i < webs.size(); ++i) {
-        for (size_t j = i + 1; j < webs.size(); ++j) {
-            bool interferes = false;
-
-            // Check for any common line between Web I and Web J
-            for (int line : webs[i].allLines) {
-                if (webs[j].allLines.count(line)) {
-                    interferes = true;
-                    break;
-                }
-            }
-
-            if (interferes) {
-                // Add edge in the graph (node i and node j interfere)
-                interferenceGraph.addEdge(i, j);
-            }
-        }
-    }
-    cout << "Interference graph built with " << webs.size() << " nodes." << endl;
+void RegisterAllocator::runBasicRegisterAllocation() {
+    cout << "  [Basic] Running basic register allocation...\n";
+    cout << "  (TODO: implement interference graph + greedy graph colouring)\n";
 }
 
-/**
- * TASK: Allocate Registers (Graph Coloring)
- * Logic: Assign a "color" (register ID) to each node such that no two
- * connected nodes have the same color.
+void RegisterAllocator::runSpillingRegisterAllocation() {
+    cout << "  [Spilling] Running register allocation with web spilling...\n";
+    cout << "  (TODO: implement spilling heuristic)\n";
+}
 
-bool RegisterAllocator::allocateRegisters() {
-    webToRegister.clear();
-    int k = config.numRegisters;
+void RegisterAllocator::runSplittingRegisterAllocation() {
+    cout << "  [Splitting] Running register allocation with web splitting...\n";
+    cout << "  (TODO: implement splitting heuristic)\n";
+}
 
-    // Simple Greedy Coloring (matching the 'basic' algorithm requirement)
-    for (size_t i = 0; i < webs.size(); ++i) {
-        set<int> neighborRegisters;
-
-        // Find registers already taken by neighbors
-        for (int neighbor : interferenceGraph.getNeighbors(i)) {
-            if (webToRegister.count(neighbor)) {
-                neighborRegisters.insert(webToRegister[neighbor]);
-            }
-        }
-
-        // Assign the lowest available register (0 to k-1)
-        bool assigned = false;
-        for (int r = 0; r < k; ++r) {
-            if (neighborRegisters.find(r) == neighborRegisters.end()) {
-                webToRegister[i] = r;
-                assigned = true;
-                break;
-            }
-        }
-
-        if (!assigned) {
-            cout << "Failed to allocate register for Web " << i << " (Variable " << webs[i].originalVariable << ")" << endl;
-            // In a real 'spilling' algorithm, you would handle the spill here.
-            return false;
-        }
-    }
-
-    cout << "Success: All webs allocated to " << k << " registers." << endl;
-    return true;
+void RegisterAllocator::runOwnRegisterAllocation() {
+    cout << "  [Free] Running custom register allocation...\n";
+    cout << "  (TODO: implement custom strategy)\n";
 }
 
 void RegisterAllocator::writeOutput(const string& outputFile) {
-    // Implement your logic to write the webToRegister mapping to a file
-    cout << "Results
+    ofstream fs(outputFile);
+    if (!fs.is_open()) {
+        cerr << "\nOpen file error" << endl;
+        return;
+    }
 
-*/
+    fs << "# Total number of webs followed by the listing of the program points of each one" << endl;
+    fs << "# program points in each web are sorted in ascending order" << endl;
+    fs << "webs: " << webs.size() << endl;
+    for (auto web : webs) {
+        fs << "web" << web.id << ": ";
+
+        size_t count = 0;
+        for (int lineNum : web.lr.lines) {
+            fs << lineNum;
+            if (++count < web.lr.lines.size()) {
+                fs << ", ";
+            }
+        }
+    }
+
+    fs << "# Total number of registers used, followed by assignment to webs" << endl;
+    fs << "registers: " << config.numRegisters << endl;
+    for (auto web : webs) {
+        fs << "r" << web.assignedRegister << ": web" << web.id << endl;
+    }
+
+    fs.close();
+}
+
+const vector<Web>& RegisterAllocator::getWebs() const { return webs; }
+const Graph<Web>& RegisterAllocator::getInterferenceGraph() const { return interferenceGraph; }

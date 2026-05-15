@@ -12,10 +12,11 @@ add_executable(Program
         source/RegisterAllocator.cpp
         source/interferenceGraph.cpp
         include/CFG.h
-        source/CFG.cpp
         include/BasicBlock.h
         source/BasicBlock.cpp
         include/parser.h
         source/parser.cpp
         source/main.cpp
+        source/Menu.cpp
+        include/Menu.h
 )

@@ -152,29 +152,29 @@ source/BasicBlock.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\Program.dir\build.make CMakeFiles/Program.dir/source/BasicBlock.cpp.s
 .PHONY : source/BasicBlock.cpp.s
 
-source/CFG.obj: source/CFG.cpp.obj
-.PHONY : source/CFG.obj
+source/Menu.obj: source/Menu.cpp.obj
+.PHONY : source/Menu.obj
 
 # target to build an object file
-source/CFG.cpp.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\Program.dir\build.make CMakeFiles/Program.dir/source/CFG.cpp.obj
-.PHONY : source/CFG.cpp.obj
+source/Menu.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\Program.dir\build.make CMakeFiles/Program.dir/source/Menu.cpp.obj
+.PHONY : source/Menu.cpp.obj
 
-source/CFG.i: source/CFG.cpp.i
-.PHONY : source/CFG.i
+source/Menu.i: source/Menu.cpp.i
+.PHONY : source/Menu.i
 
 # target to preprocess a source file
-source/CFG.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\Program.dir\build.make CMakeFiles/Program.dir/source/CFG.cpp.i
-.PHONY : source/CFG.cpp.i
+source/Menu.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\Program.dir\build.make CMakeFiles/Program.dir/source/Menu.cpp.i
+.PHONY : source/Menu.cpp.i
 
-source/CFG.s: source/CFG.cpp.s
-.PHONY : source/CFG.s
+source/Menu.s: source/Menu.cpp.s
+.PHONY : source/Menu.s
 
 # target to generate assembly for a file
-source/CFG.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\Program.dir\build.make CMakeFiles/Program.dir/source/CFG.cpp.s
-.PHONY : source/CFG.cpp.s
+source/Menu.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\Program.dir\build.make CMakeFiles/Program.dir/source/Menu.cpp.s
+.PHONY : source/Menu.cpp.s
 
 source/RegisterAllocator.obj: source/RegisterAllocator.cpp.obj
 .PHONY : source/RegisterAllocator.obj
@@ -308,9 +308,9 @@ help:
 	@echo ... source/BasicBlock.obj
 	@echo ... source/BasicBlock.i
 	@echo ... source/BasicBlock.s
-	@echo ... source/CFG.obj
-	@echo ... source/CFG.i
-	@echo ... source/CFG.s
+	@echo ... source/Menu.obj
+	@echo ... source/Menu.i
+	@echo ... source/Menu.s
 	@echo ... source/RegisterAllocator.obj
 	@echo ... source/RegisterAllocator.i
 	@echo ... source/RegisterAllocator.s

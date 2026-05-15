@@ -1,16 +1,15 @@
-//
-// Created by Daniel on 13/05/2026.
-//
+#include "../include/Menu.h"
 
-#include "../include/Parser.h"
-#include "../include/RegisterAllocator.h"
+using namespace std;
 
-int main() {
-    vector<Variable> variables;
-    CompilerConfig config;
+int main(int argc, char* argv[]) {
+    Menu appMenu;
 
-    readInputFile("../basic/ranges/ranges1.txt", variables, config);
-    readInputFile("../basic/registers/registers2.txt", variables, config);
+    if (argc >= 2 && string(argv[1]) == "-b") {
+        return appMenu.runBatchMode(argc, argv);
+    }
+
+    appMenu.runInterfaceMode();
 
     return 0;
 }
