@@ -3,13 +3,13 @@
 //
 
 #include "../include/Parser.h"
-#include "../include/BasicBlock.h"
 #include "../include/RegisterAllocator.h"
 
 #include <sstream>
 #include <iostream>
 #include <fstream>
 #include <map>
+#include <vector>
 
 using namespace std;
 
@@ -35,6 +35,9 @@ bool parseLiveRangeLine(const string &line, string &varName, LiveRange &liveRang
     stringstream ss(rangePart);
     string token;
 
+    liveRange.beginLive = false;
+    liveRange.endLive = false;
+
     while (getline(ss, token, ',')) {
         token = trim(token);
         if (token.empty()) continue;
@@ -48,13 +51,13 @@ bool parseLiveRangeLine(const string &line, string &varName, LiveRange &liveRang
         }
 
         try {
-            liveRange.lines.push_back(stoi(token));
+            liveRange.lines.insert(stoi(token));
         } catch (...) { continue; }
     }
     return !liveRange.lines.empty();
 }
 
-void readInputFile(const string &inputFile, vector<Instruction> &variables, ProgramConfig &config) {
+void readInputFile(const string &inputFile, vector<Variable> &variables, CompilerConfig &config) {
     if (!checkTXT_Format(inputFile)) {
         cerr << "Invalid format: " << inputFile << endl;
         return;
@@ -66,7 +69,7 @@ void readInputFile(const string &inputFile, vector<Instruction> &variables, Prog
         return;
     }
     map<string, vector<LiveRange>> varMap;
-    for (const auto& v : variables) varMap[v.var.name] = v.var.liveRanges;
+    for (const auto& v : variables) varMap[v.name] = v.liveRanges;
 
     ParseState state = ParseState::NONE;
     string line;
@@ -86,8 +89,8 @@ void readInputFile(const string &inputFile, vector<Instruction> &variables, Prog
                 // Fusion Logic for connected ranges (e.g., 7- and 7+)
                 if (varMap.count(varName)) {
                     for (auto &existing : varMap[varName]) {
-                        if (!existing.lines.empty() && existing.lines.back() == newRange.lines.front()) {
-                            existing.lines.insert(existing.lines.end(), newRange.lines.begin() + 1, newRange.lines.end());
+                        if (!existing.lines.empty() && *existing.lines.rbegin() == *newRange.lines.begin()) {
+                            existing.lines.insert(newRange.lines.begin(), newRange.lines.end());
                             existing.endLive = newRange.endLive;
                             fused = true;
                             break;
@@ -115,6 +118,6 @@ void readInputFile(const string &inputFile, vector<Instruction> &variables, Prog
 
     variables.clear();
     for (auto const& [name, ranges] : varMap) {
-        variables.push_back({0, {name, ranges}});
+        variables.push_back({name, ranges});
     }
 }

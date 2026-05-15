@@ -7,20 +7,22 @@
 
 #include "data_structures/Graph.h"
 
+using namespace std;
+
 template <class T>
 class InterferenceGraph {
 private:
     Graph<T> graph;
-    std::vector<Vertex<T> *> webs;
-    std::string outputFile;
+    vector<Vertex<T> *> webs;
+    string outputFile;
 
 public:
     void loadData();
     void build();
-    std::string createResults();
+    string createResults();
 
     /** @brief Gets the output file name. @return The file name string. */
-    std::string getOutputFileName();
+    string getOutputFileName();
 };
 
 #endif //DA2026_PRJ2_T07_G01_INTERFERENCEGRAPH_H

@@ -10,29 +10,16 @@
 
 using namespace std;
 
-struct LiveRange {
-    vector<int> lines;
-    bool beginLive;
-    bool endLive;
-};
-
-struct Variable {
-    string name;
-    vector<LiveRange> liveRanges;
-};
-
 struct Instruction {
     int line;
-    Variable var;
-
+    string rawText;
+    vector<string> uses;
+    vector<string> defs;
 };
 
 struct BasicBlock {
     int id;
     vector<Instruction> instructions;
 };
-
-Instruction getInstruction();
-void setInstruction(Instruction inst);
 
 #endif //DA2026_PRJ2_T07_G01_BASICBLOCK_H

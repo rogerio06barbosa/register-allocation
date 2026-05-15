@@ -9,11 +9,11 @@
 
 #include <vector>
 
+using namespace std;
+
 struct CFG {
-    std::vector<BasicBlock*> successors;   // Para o grafo de fluxo (CFG)
-    std::vector<BasicBlock*> predecessors;
+    vector<BasicBlock*> successors;
+    vector<BasicBlock*> predecessors;
 };
-
-
 
 #endif //DA2026_PRJ2_T07_G01_CFG_H

@@ -2,21 +2,15 @@
 // Created by Daniel on 13/05/2026.
 //
 
-#include "../include/data_structures/Graph.h"
-#include "../include/parser.h"
+#include "../include/Parser.h"
 #include "../include/RegisterAllocator.h"
-#include <sstream>
-#include <iostream>
-#include <fstream>
-#include <cctype>
 
 int main() {
     vector<Variable> variables;
-    ProgramConfig config;
+    CompilerConfig config;
 
-    readInputFile("live_ranges.txt", variables, config);
-
-    readInputFile("registers.txt", variables, config);
+    readInputFile("../basic/ranges/ranges1.txt", variables, config);
+    readInputFile("../basic/registers/registers2.txt", variables, config);
 
     return 0;
 }
