@@ -1,10 +1,65 @@
-//
-// Created by roger on 15/05/2026.
-//
-
 #include "../include/Menu.h"
 #include "../include/Parser.h"
 #include "../include/RegisterAllocator.h"
+
+#include <filesystem>
+
+using namespace std;
+
+int Menu::runBatchMode(int argc, char* argv[]) {
+
+    if (argc < 5) {
+        cerr << "Usage: " << argv[0] << " -b <ranges.txt> <registers.txt> <output.txt>\n";
+        return 1;
+    }
+
+    string rangesFile = argv[2];
+    string registersFile = argv[3];
+    outputFile = argv[4];
+
+    if (!checkTXT_Format(rangesFile) || !checkTXT_Format(registersFile) || !checkTXT_Format(outputFile)) {
+        cerr << "Error: all file arguments must have a .txt extension.\n";
+        return 1;
+    }
+
+    try {
+        readInputFiles(rangesFile, registersFile, variables, config);
+        dataLoaded = true;
+    } catch (const exception& e) {
+        cerr << "Error: " << e.what() << "\n";
+        return 1;
+    }
+
+    RegisterAllocator ra;
+
+    ra.loadData(variables, config);
+    ra.buildWebs();
+
+    string algo = config.algorithm;
+
+    if (algo == "basic" || algo.empty()) {
+        ra.runBasicRegisterAllocation();
+    }
+    else if (algo == "spilling") {
+        ra.runSpillingRegisterAllocation();
+    }
+    else if (algo == "splitting") {
+        ra.runSplittingRegisterAllocation();
+    }
+    else if (algo == "own") {
+        ra.runOwnRegisterAllocation();
+    }
+    else {
+        cerr << "Unknown algorithm: " << algo << "\n";
+        return 1;
+    }
+
+    ra.writeOutput(outputFile);
+
+    cout << "Batch mode completed. Output: " << outputFile << "\n";
+
+    return 0;
+}
 
 void Menu::printSeparator(char c, int width) {
     cout << string(width, c) << "\n";
@@ -38,9 +93,7 @@ void Menu::displayData() {
                 count++;
                 if (count < lr.lines.size()) cout << ", ";
             }
-            cout << "]";
-
-            cout << "\n";
+            cout << "]\n";
         }
     }
 
@@ -60,26 +113,14 @@ void Menu::loadData() {
 
     string path_ranges = "../basic/ranges/" + ranges_file;
 
-    if (!checkTXT_Format(path_ranges)) {
-        cerr << "  Error: file must have a .txt extension.\n";
-        return;
-    }
-
     cout << "\n  Enter registers file name (e.g. 'registers1.txt'): ";
     string registers_file;
     cin >> registers_file;
 
     string path_registers = "../basic/registers/" + registers_file;
 
-    if (!checkTXT_Format(path_registers)) {
-        cerr << "  Error: file must have a .txt extension.\n";
-        return;
-    }
-
     try {
         readInputFiles(path_ranges, path_registers, variables, config);
-        inputRangesFile = path_ranges;
-        inputRegistersFile = path_registers;
         dataLoaded = true;
         cout << "  Data loaded successfully\n";
     } catch (const exception& e) {
@@ -89,7 +130,7 @@ void Menu::loadData() {
 }
 
 void Menu::setOutputFile() {
-    cout << "\n  Enter the output file name (e.g. 'allocation1.txt'): ";
+    cout << "\n  Enter output file name: ";
     string fileName;
     cin >> fileName;
 
@@ -99,12 +140,14 @@ void Menu::setOutputFile() {
 
     outputFile = "../basic/output/" + fileName + ".txt";
 
-    cout << "  Output file safely set to '" << outputFile << "'.\n";
+    filesystem::create_directories("../basic/output/");
+
+    cout << "  Output file set to '" << outputFile << "'.\n";
 }
 
 bool Menu::requireData() {
     if (!dataLoaded) {
-        cerr << "  Error: no data loaded. Please load an input file first (option 1).\n";
+        cerr << "  Error: load data first (option 1).\n";
         return false;
     }
     return true;
@@ -116,7 +159,7 @@ void Menu::printMainMenu() {
     cout << "   MAIN MENU\n";
     printSeparator();
     cout << "  1. Load Input Files\n";
-    cout << "  2. Display Loaded Data & Active Configuration\n";
+    cout << "  2. Display Loaded Data\n";
     cout << "  3. Run Register Allocation\n";
     cout << "  4. Set Output File\n";
     cout << "  0. Exit\n";
@@ -124,54 +167,18 @@ void Menu::printMainMenu() {
     cout << "  Choice: ";
 }
 
-int Menu::runBatchMode(int argc, char* argv[]) {
-    if (argc < 5) {
-        cerr << "Usage: " << argv[0] << " -b <ranges.txt> <registers.txt> <allocation.txt>\n";
-        return 1;
-    }
-
-    string rangesFile = argv[2];
-    string registersFile = argv[3];
-    outputFile = argv[4];
-
-    if (!checkTXT_Format(rangesFile) || !checkTXT_Format(registersFile) || !checkTXT_Format(outputFile)) {
-        cerr << "Error: all file arguments must have a .txt extension.\n";
-        return 1;
-    }
-
-    try {
-        readInputFiles(rangesFile, registersFile, variables, config);
-        dataLoaded = true;
-    } catch (const exception& e) {
-        cerr << "Error: " << e.what() << "\n";
-        return 1;
-    }
-
-    cout << "Batch mode: loaded data from '" << rangesFile << "'.\n";
-    displayData();
-
-    RegisterAllocator ra;
-    if (config.algorithm == "basic" || config.algorithm.empty()) {
-        ra.runBasicRegisterAllocation();
-    } else if (config.algorithm == "spilling") {
-        ra.runSpillingRegisterAllocation();
-    } else if (config.algorithm == "splitting") {
-        ra.runSplittingRegisterAllocation();
-    } else if (config.algorithm == "free") {
-        ra.runOwnRegisterAllocation();
-    } else {
-        cerr << "Warning: unknown algorithm " << config.algorithm << "\n";
-    }
-
-    return 0;
-}
-
 void Menu::runInterfaceMode() {
     printBanner();
 
     RegisterAllocator ra;
 
+    if (outputFile.empty()) {
+        outputFile = "../basic/output/allocation.txt";
+        filesystem::create_directories("../basic/output/");
+    }
+
     int choice = -1;
+
     while (choice != 0) {
         printMainMenu();
 
@@ -184,55 +191,55 @@ void Menu::runInterfaceMode() {
         cout << "\n";
 
         switch (choice) {
-            case 0:
-                cout << "  Goodbye!\n";
-                break;
+
             case 1:
                 loadData();
                 break;
+
             case 2:
                 displayData();
                 break;
+
             case 3:
                 if (requireData()) {
+
                     ra.loadData(variables, config);
                     ra.buildWebs();
+
                     string algo = config.algorithm;
 
-                    cout << "  [System] Detecting algorithm from config: '" << algo << "'\n";
-
                     if (algo == "basic" || algo.empty()) {
-                        cout << "  -> Launching Basic Register Allocation...\n";
                         ra.runBasicRegisterAllocation();
                     }
                     else if (algo == "spilling") {
-                        cout << "  -> Launching Register Allocation with Spilling (K=" << config.algorithmParam << ")...\n";
                         ra.runSpillingRegisterAllocation();
                     }
                     else if (algo == "splitting") {
-                        cout << "  -> Launching Register Allocation with Splitting (K=" << config.algorithmParam << ")...\n";
                         ra.runSplittingRegisterAllocation();
                     }
                     else if (algo == "own") {
-                        cout << "  -> Launching Custom Register Allocation...\n";
                         ra.runOwnRegisterAllocation();
                     }
                     else {
-                        cerr << "  [Error] Unknown algorithm variant in config: " << algo << "\n";
+                        cerr << "  Unknown algorithm\n";
                         break;
                     }
 
-                    string finalOutput = outputFile.empty() ? "allocation.txt" : outputFile;
-                    ra.writeOutput(finalOutput);
-                    cout << "  [Success] Results safely exported to '" << finalOutput << endl;
+                    ra.writeOutput(outputFile);
+                    cout << "  [Success] Output written to '" << outputFile << "'\n";
                 }
                 break;
+
             case 4:
                 setOutputFile();
                 break;
-            default:
-                cerr << "  Invalid option. Please enter a number between 0 and 4.\n";
+
+            case 0:
+                cout << "  Goodbye!\n";
                 break;
+
+            default:
+                cerr << "  Invalid option\n";
         }
     }
 }
