@@ -8,9 +8,10 @@
 #include <string>
 
 #include "data_structures/Graph.h"
-#include "RegisterAllocator.h"
 
 using namespace std;
+
+struct Web;
 
 class InterferenceGraph {
     Graph<Web> graph;
@@ -20,10 +21,12 @@ public:
     InterferenceGraph();
     InterferenceGraph(const vector<Web> &inputWebs);
 
+    bool checkWebsInterfere(const Web& a, const Web& b);
     void build();
     void createResults();
 
     Graph<Web>& getGraph();
+    vector<Web>& getWebs();
 };
 
 #endif //DA2026_PRJ2_T07_G01_INTERFERENCEGRAPH_H

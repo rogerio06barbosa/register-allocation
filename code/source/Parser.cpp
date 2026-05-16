@@ -33,18 +33,18 @@ bool parseLiveRangeLine(const string &line, string &varName, LiveRange &liveRang
     stringstream ss(rangePart);
     string token;
 
-    liveRange.beginLive = false;
-    liveRange.endLive = false;
+    liveRange.beginLive = -1;
+    liveRange.endLive = -1;
 
     while (getline(ss, token, ',')) {
         token = trim(token);
         if (token.empty()) continue;
 
         if (token.back() == '+') {
-            liveRange.beginLive = true;
+            liveRange.beginLive = stoi(token);
             token.pop_back();
         } else if (token.back() == '-') {
-            liveRange.endLive = true;
+            liveRange.endLive = stoi(token);
             token.pop_back();
         }
 
