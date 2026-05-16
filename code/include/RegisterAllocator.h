@@ -98,7 +98,7 @@ public:
      * Free to use any approach as long as interfering webs are never
      * assigned the same register.
     */
-    void runOwnRegisterAllocation();
+    void runFreeRegisterAllocation();
 
     void writeOutput(const string& outputFile);
 

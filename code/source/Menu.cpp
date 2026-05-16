@@ -158,7 +158,7 @@ int Menu::runBatchMode(int argc, char* argv[]) {
     } else if (config.algorithm == "splitting") {
         ra.runSplittingRegisterAllocation();
     } else if (config.algorithm == "free") {
-        ra.runOwnRegisterAllocation();
+        ra.runFreeRegisterAllocation();
     } else {
         cerr << "Warning: unknown algorithm " << config.algorithm << "\n";
     }
@@ -206,16 +206,16 @@ void Menu::runInterfaceMode() {
                         ra.runBasicRegisterAllocation();
                     }
                     else if (algo == "spilling") {
-                        cout << "   [Spilling] Launching Register Allocation with Spilling (K=" << config.algorithmParam << ")...\n";
+                        cout << "   [Spilling] Running Register Allocation with Spilling (K=" << config.algorithmParam << ")...\n";
                         ra.runSpillingRegisterAllocation();
                     }
                     else if (algo == "splitting") {
-                        cout << "   [Splitting] Launching Register Allocation with Splitting (K=" << config.algorithmParam << ")...\n";
+                        cout << "   [Splitting] Running Register Allocation with Splitting (K=" << config.algorithmParam << ")...\n";
                         ra.runSplittingRegisterAllocation();
                     }
-                    else if (algo == "own") {
-                        cout << "   [Own] Launching Custom Register Allocation...\n";
-                        ra.runOwnRegisterAllocation();
+                    else if (algo == "free") {
+                        cout << "   [Free] Running Free Register Allocation...\n";
+                        ra.runFreeRegisterAllocation();
                     }
                     else {
                         cerr << "  [Error] Unknown algorithm variant in config: " << algo << "\n";

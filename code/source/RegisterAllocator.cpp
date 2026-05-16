@@ -28,21 +28,55 @@ void RegisterAllocator::buildWebs() {
     int webCounter = 0;
 
     for (const auto& var : variables) {
+        vector<Web> varWebs;
+
         for (const auto& range : var.liveRanges) {
             Web newWeb;
-            newWeb.id = webCounter++;
             newWeb.var = var;
             newWeb.lr = range;
-
-            newWeb.lr.beginLive = range.beginLive;
-            newWeb.lr.endLive = range.endLive;
-
             for (int line : range.lines) {
                 newWeb.lr.lines.insert(line);
             }
-            ig.getWebs().push_back(newWeb);
+            varWebs.push_back(newWeb);
+        }
+
+        bool changed = true;
+        while (changed) {
+            changed = false;
+            for (size_t i = 0; i < varWebs.size(); i++) {
+                for (size_t j = i + 1; j < varWebs.size(); j++) {
+                    bool shareLine = false;
+
+                    for (int l : varWebs[j].lr.lines) {
+                        if (varWebs[i].lr.lines.count(l)) {
+                            shareLine = true;
+                            break;
+                        }
+                    }
+
+                    if (shareLine) {
+                        for (int l : varWebs[j].lr.lines) {
+                            varWebs[i].lr.lines.insert(l);
+                        }
+
+                        if (varWebs[j].lr.beginLive > 0) varWebs[i].lr.beginLive = varWebs[j].lr.beginLive;
+                        if (varWebs[j].lr.endLive > 0)   varWebs[i].lr.endLive = varWebs[j].lr.endLive;
+
+                        varWebs.erase(varWebs.begin() + j);
+                        changed = true;
+                        break;
+                    }
+                }
+                if (changed) break;
+            }
+        }
+
+        for (auto& w : varWebs) {
+            w.id = webCounter++;
+            ig.getWebs().push_back(w);
         }
     }
+
     cout << "Built " << ig.getWebs().size() << " webs from " << variables.size() << " variables." << endl;
 }
 
@@ -213,7 +247,7 @@ void RegisterAllocator::runSplittingRegisterAllocation() {
 }
 
 
-void RegisterAllocator::runOwnRegisterAllocation() {
+void RegisterAllocator::runFreeRegisterAllocation() {
 
 
 }

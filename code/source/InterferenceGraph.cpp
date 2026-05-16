@@ -20,12 +20,15 @@ InterferenceGraph::InterferenceGraph(const std::vector<Web>& inputWebs) {
 bool InterferenceGraph::checkWebsInterfere(const Web& a, const Web& b) {
     for (int line : a.lr.lines) {
         if (b.lr.lines.count(line)) {
-            bool aEndsHere   = a.lr.endLive   && (line == *a.lr.lines.rbegin());
-            bool bStartsHere = b.lr.beginLive && (line == *b.lr.lines.begin());
+
+            bool aEndsHere   = (line == a.lr.endLive);
+            bool bStartsHere = (line == b.lr.beginLive);
+
             if (aEndsHere && bStartsHere) continue;
 
-            bool bEndsHere   = b.lr.endLive   && (line == *b.lr.lines.rbegin());
-            bool aStartsHere = a.lr.beginLive && (line == *a.lr.lines.begin());
+            bool bEndsHere   = (line == b.lr.endLive);
+            bool aStartsHere = (line == a.lr.beginLive);
+
             if (bEndsHere && aStartsHere) continue;
 
             return true;
