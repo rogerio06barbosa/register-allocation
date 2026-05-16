@@ -4,6 +4,8 @@
  */
 
 #include "../include/InterferenceGraph.h"
+#include "../include/RegisterAllocator.h"
+
 #include <iostream>
 
 using namespace std;
@@ -12,9 +14,12 @@ InterferenceGraph::InterferenceGraph() {}
 
 InterferenceGraph::InterferenceGraph(const std::vector<Web>& inputWebs) {
     this->webs = inputWebs;
+    this->graph = Graph<Web>();
 }
 
 void InterferenceGraph::build() {
+    this->graph = Graph<Web>();
+
     for (const auto& web : webs) {
         graph.addVertex(web);
     }
@@ -32,6 +37,7 @@ void InterferenceGraph::build() {
 
             if (interferes) {
                 graph.addEdge(webs[i], webs[j], 1);
+                graph.addEdge(webs[j], webs[i], 1);
             }
         }
     }
@@ -40,15 +46,21 @@ void InterferenceGraph::build() {
 }
 
 void InterferenceGraph::createResults() {
-    for (auto& web : webs) {
-        auto vertex = graph.findVertex(web);
+    for (auto v : graph.getVertexSet()) {
+        if (v == nullptr) continue;
 
-        if (vertex != nullptr) {
-            web.assignedRegister = vertex->getColor();
+        for (auto& web : webs) {
+            if (web.id == v->getInfo().id) {
+                if (v->getColor() == -2 || v->getColor() == -1) {
+                    web.assignedRegister = -1;
+                } else {
+                    web.assignedRegister = v->getColor();
+                }
+                break;
+            }
         }
     }
 }
 
-Graph<Web>& InterferenceGraph::getGraph(){
-    return graph;
-}
+Graph<Web>& InterferenceGraph::getGraph(){ return graph; }
+vector<Web>& InterferenceGraph::getWebs() { return webs; }

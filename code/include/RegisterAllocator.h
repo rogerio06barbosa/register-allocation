@@ -6,6 +6,7 @@
 #define DA2026_PRJ2_T07_G01_REGISTERALLOCATOR_H
 
 #include "data_structures/Graph.h"
+#include "InterferenceGraph.h"
 
 #include <string>
 #include <vector>
@@ -21,8 +22,8 @@ struct CompilerConfig {
 
 struct LiveRange {
     set<int> lines;
-    bool beginLive = false;
-    bool endLive = false;
+    int beginLive = -1;
+    int endLive = -1;
 };
 
 struct Variable {
@@ -44,9 +45,8 @@ struct Web {
 
 class RegisterAllocator {
     vector<Variable> variables;
-    vector<Web> webs;
     CompilerConfig config;
-    Graph<Web> interferenceGraph;
+    InterferenceGraph ig;
 
 public:
     RegisterAllocator();
@@ -102,8 +102,7 @@ public:
 
     void writeOutput(const string& outputFile);
 
-    const vector<Web>& getWebs() const;
-    const Graph<Web>& getInterferenceGraph() const;
+    const InterferenceGraph& getInterferenceGraph() const;
 };
 
 #endif //DA2026_PRJ2_T07_G01_REGISTERALLOCATION_H

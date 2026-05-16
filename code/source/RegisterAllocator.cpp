@@ -23,7 +23,7 @@ void RegisterAllocator::loadData(const vector<Variable>& vars, const CompilerCon
 }
 
 void RegisterAllocator::buildWebs() {
-    webs.clear();
+    ig.getWebs().clear();
     int webCounter = 0;
 
     for (const auto& var : variables) {
@@ -32,47 +32,70 @@ void RegisterAllocator::buildWebs() {
             newWeb.id = webCounter++;
             newWeb.var = var;
             newWeb.lr = range;
+
+            newWeb.lr.beginLive = range.beginLive;
+            newWeb.lr.endLive = range.endLive;
+
             for (int line : range.lines) {
                 newWeb.lr.lines.insert(line);
             }
-            webs.push_back(newWeb);
+            ig.getWebs().push_back(newWeb);
         }
     }
-    cout << "Built " << webs.size() << " webs from " << variables.size() << " variables." << endl;
+    cout << "Built " << ig.getWebs().size() << " webs from " << variables.size() << " variables." << endl;
 }
 
 void RegisterAllocator::runBasicRegisterAllocation() {
-    cout << "  [Basic] Running basic register allocation...\n";
-    cout << "  (TODO: implement interference graph + greedy graph colouring)\n";
+    for (auto& web : ig.getWebs())
+        web.assignedRegister = -1;
 
-    InterferenceGraph ig(webs);
     ig.build();
 
     int numColorsUsed = greedyGraphColoringAlgorithm(&ig.getGraph(), config.numRegisters);
 
-    if (numColorsUsed > config.numRegisters) {
-        cout << "  [Warning] Allocation failed! Needs " << numColorsUsed
-             << " registers, but only " << config.numRegisters << " are available. (Spilling required)\n";
+    if (numColorsUsed == -1) {
+        cout << "  [Warning] Assignment to the provided number of registers was not possible.\n";
+        config.numRegisters = 0;
+        for (auto& web : ig.getWebs()) {
+            web.assignedRegister = -1;
+        }
     } else {
-        cout << "  [Success] Graph colored successfully using " << numColorsUsed << " registers.\n";
+        ig.createResults();
+        config.numRegisters = numColorsUsed;
     }
-
-    ig.createResults();
 }
 
 void RegisterAllocator::runSpillingRegisterAllocation() {
-    cout << "  [Spilling] Running register allocation with web spilling...\n";
-    cout << "  (TODO: implement spilling heuristic)\n";
+    int k = config.algorithmParam;
+
+    for (auto& web : ig.getWebs()) {
+        web.assignedRegister = -1;
+    }
+
+    ig.build();
+
+    int numColorsUsed = spillingGraphColoringAlgorithm(&ig.getGraph(), config.numRegisters, k);
+
+    if (numColorsUsed == -1) {
+        cout << "  [Warning] Spilling allocation failed. Provided K limit was not enough.\n";
+        config.numRegisters = 0;
+        for (auto& web : ig.getWebs()) {
+            web.assignedRegister = -1;
+        }
+    } else {
+        ig.createResults();
+        config.numRegisters = numColorsUsed;
+    }
 }
 
 void RegisterAllocator::runSplittingRegisterAllocation() {
-    cout << "  [Splitting] Running register allocation with web splitting...\n";
-    cout << "  (TODO: implement splitting heuristic)\n";
+
+
 }
 
 void RegisterAllocator::runOwnRegisterAllocation() {
-    cout << "  [Free] Running custom register allocation...\n";
-    cout << "  (TODO: implement custom strategy)\n";
+
+
 }
 
 void RegisterAllocator::writeOutput(const string& outputFile) {
@@ -84,13 +107,22 @@ void RegisterAllocator::writeOutput(const string& outputFile) {
 
     fs << "# Total number of webs followed by the listing of the program points of each one" << endl;
     fs << "# program points in each web are sorted in ascending order" << endl;
-    fs << "webs: " << webs.size() << endl;
-    for (auto web : webs) {
+    fs << "webs: " << ig.getWebs().size() << endl;
+    for (auto web : ig.getWebs()) {
         fs << "web" << web.id << ": ";
 
         size_t count = 0;
         for (int lineNum : web.lr.lines) {
             fs << lineNum;
+
+            if (lineNum == web.lr.beginLive) {
+                fs << "+";
+            }
+
+            if (lineNum == web.lr.endLive) {
+                fs << "-";
+            }
+
             if (++count < web.lr.lines.size()) {
                 fs << ", ";
             }
@@ -101,7 +133,7 @@ void RegisterAllocator::writeOutput(const string& outputFile) {
 
     fs << "# Total number of registers used, followed by assignment to webs" << endl;
     fs << "registers: " << config.numRegisters << endl;
-    for (auto web : webs) {
+    for (auto web : ig.getWebs()) {
         if (web.assignedRegister == -1)
             fs << "M: web" << web.id << endl;
         else
@@ -111,5 +143,4 @@ void RegisterAllocator::writeOutput(const string& outputFile) {
     fs.close();
 }
 
-const vector<Web>& RegisterAllocator::getWebs() const { return webs; }
-const Graph<Web>& RegisterAllocator::getInterferenceGraph() const { return interferenceGraph; }
+const InterferenceGraph& RegisterAllocator::getInterferenceGraph() const { return ig; }

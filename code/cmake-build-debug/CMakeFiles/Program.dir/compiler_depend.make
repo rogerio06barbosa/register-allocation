@@ -449,6 +449,7 @@ CMakeFiles/Program.dir/source/Menu.cpp.obj: C:/Users/roger/Desktop/FEUP/DA/DA202
   C:/Program\ Files/JetBrains/CLion\ 2025.2.3/bin/mingw/x86_64-w64-mingw32/include/wchar.h \
   C:/Program\ Files/JetBrains/CLion\ 2025.2.3/bin/mingw/x86_64-w64-mingw32/include/wctype.h \
   C:/Users/roger/Desktop/FEUP/DA/DA2026_PRJ2_T07_G01/code/include/BasicBlock.h \
+  C:/Users/roger/Desktop/FEUP/DA/DA2026_PRJ2_T07_G01/code/include/InterferenceGraph.h \
   C:/Users/roger/Desktop/FEUP/DA/DA2026_PRJ2_T07_G01/code/include/Menu.h \
   C:/Users/roger/Desktop/FEUP/DA/DA2026_PRJ2_T07_G01/code/include/Parser.h \
   C:/Users/roger/Desktop/FEUP/DA/DA2026_PRJ2_T07_G01/code/include/RegisterAllocator.h \
@@ -634,6 +635,7 @@ CMakeFiles/Program.dir/source/Parser.cpp.obj: C:/Users/roger/Desktop/FEUP/DA/DA2
   C:/Program\ Files/JetBrains/CLion\ 2025.2.3/bin/mingw/x86_64-w64-mingw32/include/wchar.h \
   C:/Program\ Files/JetBrains/CLion\ 2025.2.3/bin/mingw/x86_64-w64-mingw32/include/wctype.h \
   C:/Users/roger/Desktop/FEUP/DA/DA2026_PRJ2_T07_G01/code/include/BasicBlock.h \
+  C:/Users/roger/Desktop/FEUP/DA/DA2026_PRJ2_T07_G01/code/include/InterferenceGraph.h \
   C:/Users/roger/Desktop/FEUP/DA/DA2026_PRJ2_T07_G01/code/include/Parser.h \
   C:/Users/roger/Desktop/FEUP/DA/DA2026_PRJ2_T07_G01/code/include/RegisterAllocator.h \
   C:/Users/roger/Desktop/FEUP/DA/DA2026_PRJ2_T07_G01/code/include/data_structures/Graph.h
@@ -988,6 +990,7 @@ CMakeFiles/Program.dir/source/algorithms/GraphColoring.cpp.obj: C:/Users/roger/D
   C:/Program\ Files/JetBrains/CLion\ 2025.2.3/bin/mingw/x86_64-w64-mingw32/include/vadefs.h \
   C:/Program\ Files/JetBrains/CLion\ 2025.2.3/bin/mingw/x86_64-w64-mingw32/include/wchar.h \
   C:/Program\ Files/JetBrains/CLion\ 2025.2.3/bin/mingw/x86_64-w64-mingw32/include/wctype.h \
+  C:/Users/roger/Desktop/FEUP/DA/DA2026_PRJ2_T07_G01/code/include/InterferenceGraph.h \
   C:/Users/roger/Desktop/FEUP/DA/DA2026_PRJ2_T07_G01/code/include/RegisterAllocator.h \
   C:/Users/roger/Desktop/FEUP/DA/DA2026_PRJ2_T07_G01/code/include/algorithms/GraphColoring.h \
   C:/Users/roger/Desktop/FEUP/DA/DA2026_PRJ2_T07_G01/code/include/data_structures/Graph.h
@@ -1161,6 +1164,7 @@ CMakeFiles/Program.dir/source/main.cpp.obj: C:/Users/roger/Desktop/FEUP/DA/DA202
   C:/Program\ Files/JetBrains/CLion\ 2025.2.3/bin/mingw/x86_64-w64-mingw32/include/vadefs.h \
   C:/Program\ Files/JetBrains/CLion\ 2025.2.3/bin/mingw/x86_64-w64-mingw32/include/wchar.h \
   C:/Program\ Files/JetBrains/CLion\ 2025.2.3/bin/mingw/x86_64-w64-mingw32/include/wctype.h \
+  C:/Users/roger/Desktop/FEUP/DA/DA2026_PRJ2_T07_G01/code/include/InterferenceGraph.h \
   C:/Users/roger/Desktop/FEUP/DA/DA2026_PRJ2_T07_G01/code/include/Menu.h \
   C:/Users/roger/Desktop/FEUP/DA/DA2026_PRJ2_T07_G01/code/include/RegisterAllocator.h \
   C:/Users/roger/Desktop/FEUP/DA/DA2026_PRJ2_T07_G01/code/include/data_structures/Graph.h

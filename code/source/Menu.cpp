@@ -48,7 +48,7 @@ void Menu::displayData() {
     cout << "  Configuration:\n";
     cout << "    Registers  : " << config.numRegisters << "\n";
     cout << "    Algorithm  : " << (config.algorithm.empty() ? "not set" : config.algorithm);
-    if (config.algorithmParam != 0) cout << ", param = " << config.algorithmParam;
+    if (config.algorithmParam != 0) cout << ", k = " << config.algorithmParam;
     cout << "\n";
     printSeparator('-');
 }
@@ -202,19 +202,19 @@ void Menu::runInterfaceMode() {
                     cout << "  [System] Detecting algorithm from config: '" << algo << "'\n";
 
                     if (algo == "basic" || algo.empty()) {
-                        cout << "  -> Launching Basic Register Allocation...\n";
+                        cout << "   [Basic] Running Basic Register Allocation...\n";
                         ra.runBasicRegisterAllocation();
                     }
                     else if (algo == "spilling") {
-                        cout << "  -> Launching Register Allocation with Spilling (K=" << config.algorithmParam << ")...\n";
+                        cout << "   [Spilling] Launching Register Allocation with Spilling (K=" << config.algorithmParam << ")...\n";
                         ra.runSpillingRegisterAllocation();
                     }
                     else if (algo == "splitting") {
-                        cout << "  -> Launching Register Allocation with Splitting (K=" << config.algorithmParam << ")...\n";
+                        cout << "   [Splitting] Launching Register Allocation with Splitting (K=" << config.algorithmParam << ")...\n";
                         ra.runSplittingRegisterAllocation();
                     }
                     else if (algo == "own") {
-                        cout << "  -> Launching Custom Register Allocation...\n";
+                        cout << "   [Own] Launching Custom Register Allocation...\n";
                         ra.runOwnRegisterAllocation();
                     }
                     else {
