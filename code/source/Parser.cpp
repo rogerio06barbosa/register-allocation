@@ -13,8 +13,6 @@
 
 using namespace std;
 
-enum class ParseState { NONE, LIVE_RANGES, CONFIG };
-
 string trim(const string& str) {
     size_t first = str.find_first_not_of(" \t\r\n\"");
     if (string::npos == first) return "";
@@ -57,67 +55,82 @@ bool parseLiveRangeLine(const string &line, string &varName, LiveRange &liveRang
     return !liveRange.lines.empty();
 }
 
-void readInputFile(const string &inputFile, vector<Variable> &variables, CompilerConfig &config) {
-    if (!checkTXT_Format(inputFile)) {
-        cerr << "Invalid format: " << inputFile << endl;
+void readInputFiles(const string &rangesFile, const string &registersFile, vector<Variable> &variables, CompilerConfig &config) {
+    if (!checkTXT_Format(rangesFile)) {
+        cerr << "Invalid format: " << rangesFile << endl;
+        return;
+    }
+    if (!checkTXT_Format(registersFile)) {
+        cerr << "Invalid format: " << registersFile << endl;
         return;
     }
 
-    ifstream fs(inputFile);
-    if (!fs.is_open()) {
-        cerr << "Error opening: " << inputFile << endl;
+    ifstream fs_ranges(rangesFile);
+    if (!fs_ranges.is_open()) {
+        cerr << "Error opening: " << rangesFile << endl;
         return;
     }
+
     map<string, vector<LiveRange>> varMap;
-    for (const auto& v : variables) varMap[v.name] = v.liveRanges;
-
-    ParseState state = ParseState::NONE;
     string line;
-
-    while (getline(fs, line)) {
+    while (getline(fs_ranges, line)) {
         string trimmedLine = trim(line);
         if (trimmedLine.empty() || trimmedLine[0] == '#') continue;
 
-        if (trimmedLine == "Live Ranges:") { state = ParseState::LIVE_RANGES; continue; }
-        if (trimmedLine == "Config:") { state = ParseState::CONFIG; continue; }
-
-        if (state == ParseState::LIVE_RANGES) {
-            string varName;
-            LiveRange newRange;
-            if (parseLiveRangeLine(trimmedLine, varName, newRange)) {
-                bool fused = false;
-                // Fusion Logic for connected ranges (e.g., 7- and 7+)
-                if (varMap.count(varName)) {
-                    for (auto &existing : varMap[varName]) {
-                        if (!existing.lines.empty() && *existing.lines.rbegin() == *newRange.lines.begin()) {
-                            existing.lines.insert(newRange.lines.begin(), newRange.lines.end());
-                            existing.endLive = newRange.endLive;
-                            fused = true;
-                            break;
-                        }
+        string varName;
+        LiveRange newRange;
+        if (parseLiveRangeLine(trimmedLine, varName, newRange)) {
+            bool fused = false;
+            // Fusion Logic for connected ranges (e.g., 7- and 7+)
+            if (varMap.count(varName)) {
+                for (auto &existing : varMap[varName]) {
+                    if (!existing.lines.empty() && *existing.lines.rbegin() == *newRange.lines.begin()) {
+                        existing.lines.insert(newRange.lines.begin(), newRange.lines.end());
+                        existing.endLive = newRange.endLive;
+                        fused = true;
+                        break;
                     }
                 }
-                if (!fused) varMap[varName].push_back(newRange);
             }
-        } else if (state == ParseState::CONFIG) {
-            size_t colonPos = trimmedLine.find(':');
-            if (colonPos != string::npos) {
-                string key = trim(trimmedLine.substr(0, colonPos));
-                string val = trim(trimmedLine.substr(colonPos + 1));
-                if (key == "registers") config.numRegisters = stoi(val);
-                else if (key == "algorithm") {
-                    size_t comma = val.find(',');
-                    if (comma != string::npos) {
-                        config.algorithm = trim(val.substr(0, comma));
-                        config.algorithmParam = stoi(trim(val.substr(comma + 1)));
-                    } else { config.algorithm = val; }
-                }
-            }
+            if (!fused) varMap[varName].push_back(newRange);
         }
     }
+
+    fs_ranges.close();
 
     variables.clear();
     for (auto const& [name, ranges] : varMap) {
         variables.push_back({name, ranges});
     }
+
+    ifstream fs_config(registersFile);
+    if (!fs_config.is_open()) {
+        cerr << "Error opening: " << rangesFile << endl;
+        return;
+    }
+
+    config.numRegisters = 0;
+    config.algorithm = "";
+    config.algorithmParam = 0;
+
+    while (getline(fs_config, line)) {
+        string trimmedLine = trim(line);
+        if (trimmedLine.empty() || trimmedLine[0] == '#') continue;
+
+        size_t colonPos = trimmedLine.find(':');
+        if (colonPos != string::npos) {
+            string key = trim(trimmedLine.substr(0, colonPos));
+            string val = trim(trimmedLine.substr(colonPos + 1));
+            if (key == "registers") config.numRegisters = stoi(val);
+            else if (key == "algorithm") {
+                size_t comma = val.find(',');
+                if (comma != string::npos) {
+                    config.algorithm = trim(val.substr(0, comma));
+                    config.algorithmParam = stoi(trim(val.substr(comma + 1)));
+                } else { config.algorithm = val; }
+            }
+        }
+    }
+
+    fs_config.close();
 }

@@ -9,6 +9,7 @@
 
 #include "../include/RegisterAllocator.h"
 #include "../include/InterferenceGraph.h"
+#include "../include/algorithms/GraphColoring.h"
 
 #include <fstream>
 
@@ -43,6 +44,20 @@ void RegisterAllocator::buildWebs() {
 void RegisterAllocator::runBasicRegisterAllocation() {
     cout << "  [Basic] Running basic register allocation...\n";
     cout << "  (TODO: implement interference graph + greedy graph colouring)\n";
+
+    InterferenceGraph ig(webs);
+    ig.build();
+
+    int numColorsUsed = greedyGraphColoringAlgorithm(&ig.getGraph(), config.numRegisters);
+
+    if (numColorsUsed > config.numRegisters) {
+        cout << "  [Warning] Allocation failed! Needs " << numColorsUsed
+             << " registers, but only " << config.numRegisters << " are available. (Spilling required)\n";
+    } else {
+        cout << "  [Success] Graph colored successfully using " << numColorsUsed << " registers.\n";
+    }
+
+    ig.createResults();
 }
 
 void RegisterAllocator::runSpillingRegisterAllocation() {
@@ -80,12 +95,17 @@ void RegisterAllocator::writeOutput(const string& outputFile) {
                 fs << ", ";
             }
         }
+
+        fs << endl;
     }
 
     fs << "# Total number of registers used, followed by assignment to webs" << endl;
     fs << "registers: " << config.numRegisters << endl;
     for (auto web : webs) {
-        fs << "r" << web.assignedRegister << ": web" << web.id << endl;
+        if (web.assignedRegister == -1)
+            fs << "M: web" << web.id << endl;
+        else
+            fs << "r" << web.assignedRegister << ": web" << web.id << endl;
     }
 
     fs.close();

@@ -7,8 +7,6 @@
 
 #include "../data_structures/Graph.h"
 
-#include <stack>
-
 template <class T>
 int greedyGraphColoringAlgorithm(Graph<T> *G, int N);
 

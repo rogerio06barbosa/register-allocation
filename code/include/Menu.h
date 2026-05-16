@@ -32,7 +32,8 @@ using namespace std;
 class Menu {
     std::vector<Variable> variables;
     CompilerConfig config;
-    std::string inputFile;
+    std::string inputRangesFile;
+    std::string inputRegistersFile;
     std::string outputFile;
     bool dataLoaded = false;
 
@@ -42,8 +43,8 @@ class Menu {
     /** @brief Prints the tool banner. */
     void printBanner();
 
-    /** @brief Prints the variable list with their live ranges in a human-readable form. */
-    void displayVariables();
+    /** @brief Prints the variable list with their live ranges in a human-readable form and the Allocation Configuration. */
+    void displayData();
 
     /** @brief Prompts user for an input file path, loads and parses it. */
     void loadData();

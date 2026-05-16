@@ -152,6 +152,30 @@ source/BasicBlock.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\Program.dir\build.make CMakeFiles/Program.dir/source/BasicBlock.cpp.s
 .PHONY : source/BasicBlock.cpp.s
 
+source/InterferenceGraph.obj: source/InterferenceGraph.cpp.obj
+.PHONY : source/InterferenceGraph.obj
+
+# target to build an object file
+source/InterferenceGraph.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\Program.dir\build.make CMakeFiles/Program.dir/source/InterferenceGraph.cpp.obj
+.PHONY : source/InterferenceGraph.cpp.obj
+
+source/InterferenceGraph.i: source/InterferenceGraph.cpp.i
+.PHONY : source/InterferenceGraph.i
+
+# target to preprocess a source file
+source/InterferenceGraph.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\Program.dir\build.make CMakeFiles/Program.dir/source/InterferenceGraph.cpp.i
+.PHONY : source/InterferenceGraph.cpp.i
+
+source/InterferenceGraph.s: source/InterferenceGraph.cpp.s
+.PHONY : source/InterferenceGraph.s
+
+# target to generate assembly for a file
+source/InterferenceGraph.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\Program.dir\build.make CMakeFiles/Program.dir/source/InterferenceGraph.cpp.s
+.PHONY : source/InterferenceGraph.cpp.s
+
 source/Menu.obj: source/Menu.cpp.obj
 .PHONY : source/Menu.obj
 
@@ -175,6 +199,30 @@ source/Menu.s: source/Menu.cpp.s
 source/Menu.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\Program.dir\build.make CMakeFiles/Program.dir/source/Menu.cpp.s
 .PHONY : source/Menu.cpp.s
+
+source/Parser.obj: source/Parser.cpp.obj
+.PHONY : source/Parser.obj
+
+# target to build an object file
+source/Parser.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\Program.dir\build.make CMakeFiles/Program.dir/source/Parser.cpp.obj
+.PHONY : source/Parser.cpp.obj
+
+source/Parser.i: source/Parser.cpp.i
+.PHONY : source/Parser.i
+
+# target to preprocess a source file
+source/Parser.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\Program.dir\build.make CMakeFiles/Program.dir/source/Parser.cpp.i
+.PHONY : source/Parser.cpp.i
+
+source/Parser.s: source/Parser.cpp.s
+.PHONY : source/Parser.s
+
+# target to generate assembly for a file
+source/Parser.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\Program.dir\build.make CMakeFiles/Program.dir/source/Parser.cpp.s
+.PHONY : source/Parser.cpp.s
 
 source/RegisterAllocator.obj: source/RegisterAllocator.cpp.obj
 .PHONY : source/RegisterAllocator.obj
@@ -200,53 +248,29 @@ source/RegisterAllocator.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\Program.dir\build.make CMakeFiles/Program.dir/source/RegisterAllocator.cpp.s
 .PHONY : source/RegisterAllocator.cpp.s
 
-source/algorithms/graphColoring.obj: source/algorithms/graphColoring.cpp.obj
-.PHONY : source/algorithms/graphColoring.obj
+source/algorithms/GraphColoring.obj: source/algorithms/GraphColoring.cpp.obj
+.PHONY : source/algorithms/GraphColoring.obj
 
 # target to build an object file
-source/algorithms/graphColoring.cpp.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\Program.dir\build.make CMakeFiles/Program.dir/source/algorithms/graphColoring.cpp.obj
-.PHONY : source/algorithms/graphColoring.cpp.obj
+source/algorithms/GraphColoring.cpp.obj:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\Program.dir\build.make CMakeFiles/Program.dir/source/algorithms/GraphColoring.cpp.obj
+.PHONY : source/algorithms/GraphColoring.cpp.obj
 
-source/algorithms/graphColoring.i: source/algorithms/graphColoring.cpp.i
-.PHONY : source/algorithms/graphColoring.i
-
-# target to preprocess a source file
-source/algorithms/graphColoring.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\Program.dir\build.make CMakeFiles/Program.dir/source/algorithms/graphColoring.cpp.i
-.PHONY : source/algorithms/graphColoring.cpp.i
-
-source/algorithms/graphColoring.s: source/algorithms/graphColoring.cpp.s
-.PHONY : source/algorithms/graphColoring.s
-
-# target to generate assembly for a file
-source/algorithms/graphColoring.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\Program.dir\build.make CMakeFiles/Program.dir/source/algorithms/graphColoring.cpp.s
-.PHONY : source/algorithms/graphColoring.cpp.s
-
-source/interferenceGraph.obj: source/interferenceGraph.cpp.obj
-.PHONY : source/interferenceGraph.obj
-
-# target to build an object file
-source/interferenceGraph.cpp.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\Program.dir\build.make CMakeFiles/Program.dir/source/interferenceGraph.cpp.obj
-.PHONY : source/interferenceGraph.cpp.obj
-
-source/interferenceGraph.i: source/interferenceGraph.cpp.i
-.PHONY : source/interferenceGraph.i
+source/algorithms/GraphColoring.i: source/algorithms/GraphColoring.cpp.i
+.PHONY : source/algorithms/GraphColoring.i
 
 # target to preprocess a source file
-source/interferenceGraph.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\Program.dir\build.make CMakeFiles/Program.dir/source/interferenceGraph.cpp.i
-.PHONY : source/interferenceGraph.cpp.i
+source/algorithms/GraphColoring.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\Program.dir\build.make CMakeFiles/Program.dir/source/algorithms/GraphColoring.cpp.i
+.PHONY : source/algorithms/GraphColoring.cpp.i
 
-source/interferenceGraph.s: source/interferenceGraph.cpp.s
-.PHONY : source/interferenceGraph.s
+source/algorithms/GraphColoring.s: source/algorithms/GraphColoring.cpp.s
+.PHONY : source/algorithms/GraphColoring.s
 
 # target to generate assembly for a file
-source/interferenceGraph.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\Program.dir\build.make CMakeFiles/Program.dir/source/interferenceGraph.cpp.s
-.PHONY : source/interferenceGraph.cpp.s
+source/algorithms/GraphColoring.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\Program.dir\build.make CMakeFiles/Program.dir/source/algorithms/GraphColoring.cpp.s
+.PHONY : source/algorithms/GraphColoring.cpp.s
 
 source/main.obj: source/main.cpp.obj
 .PHONY : source/main.obj
@@ -272,30 +296,6 @@ source/main.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\Program.dir\build.make CMakeFiles/Program.dir/source/main.cpp.s
 .PHONY : source/main.cpp.s
 
-source/parser.obj: source/parser.cpp.obj
-.PHONY : source/parser.obj
-
-# target to build an object file
-source/parser.cpp.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\Program.dir\build.make CMakeFiles/Program.dir/source/parser.cpp.obj
-.PHONY : source/parser.cpp.obj
-
-source/parser.i: source/parser.cpp.i
-.PHONY : source/parser.i
-
-# target to preprocess a source file
-source/parser.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\Program.dir\build.make CMakeFiles/Program.dir/source/parser.cpp.i
-.PHONY : source/parser.cpp.i
-
-source/parser.s: source/parser.cpp.s
-.PHONY : source/parser.s
-
-# target to generate assembly for a file
-source/parser.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\Program.dir\build.make CMakeFiles/Program.dir/source/parser.cpp.s
-.PHONY : source/parser.cpp.s
-
 # Help Target
 help:
 	@echo The following are some of the valid targets for this Makefile:
@@ -308,24 +308,24 @@ help:
 	@echo ... source/BasicBlock.obj
 	@echo ... source/BasicBlock.i
 	@echo ... source/BasicBlock.s
+	@echo ... source/InterferenceGraph.obj
+	@echo ... source/InterferenceGraph.i
+	@echo ... source/InterferenceGraph.s
 	@echo ... source/Menu.obj
 	@echo ... source/Menu.i
 	@echo ... source/Menu.s
+	@echo ... source/Parser.obj
+	@echo ... source/Parser.i
+	@echo ... source/Parser.s
 	@echo ... source/RegisterAllocator.obj
 	@echo ... source/RegisterAllocator.i
 	@echo ... source/RegisterAllocator.s
-	@echo ... source/algorithms/graphColoring.obj
-	@echo ... source/algorithms/graphColoring.i
-	@echo ... source/algorithms/graphColoring.s
-	@echo ... source/interferenceGraph.obj
-	@echo ... source/interferenceGraph.i
-	@echo ... source/interferenceGraph.s
+	@echo ... source/algorithms/GraphColoring.obj
+	@echo ... source/algorithms/GraphColoring.i
+	@echo ... source/algorithms/GraphColoring.s
 	@echo ... source/main.obj
 	@echo ... source/main.i
 	@echo ... source/main.s
-	@echo ... source/parser.obj
-	@echo ... source/parser.i
-	@echo ... source/parser.s
 .PHONY : help
 
 

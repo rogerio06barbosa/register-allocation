@@ -34,7 +34,7 @@ bool checkTXT_Format(const string &fname);
  * @param config Reference to the CompilerConfig object that will store the parsed data of registers and algorithm configurations.
 * @complexity O(L), where L is the total number of lines in the input file. String splitting and insertions take an amortized O(1) time per line.
  */
-void readInputFile(const string &inputFile, vector<Variable> &variables, CompilerConfig &config);
+void readInputFiles(const string &rangesFile, const string &registersFile, vector<Variable> &variables, CompilerConfig &config);
 
 bool parseLiveRangeLine(const string &line, string &varName, LiveRange &liveRange);
 #endif // DA2026_PRJ2_T07_G01_PARSER_H

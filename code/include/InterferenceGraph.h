@@ -12,18 +12,18 @@
 
 using namespace std;
 
-template <class T>
 class InterferenceGraph {
-    Graph<T> graph;
+    Graph<Web> graph;
     vector<Web> webs;
 
 public:
     InterferenceGraph();
     InterferenceGraph(const vector<Web> &inputWebs);
 
-    void loadData();
     void build();
-    string createResults();
+    void createResults();
+
+    Graph<Web>& getGraph();
 };
 
 #endif //DA2026_PRJ2_T07_G01_INTERFERENCEGRAPH_H
