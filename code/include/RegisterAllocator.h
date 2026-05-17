@@ -158,11 +158,11 @@ public:
     void runSplittingRegisterAllocation();
 
     /**
-     * @brief Runs a custom register allocation strategy.
-     *
-    *  Heurística de Custo: Custo = (Tamanho do Live Range) / (Grau do Nó + 1)
-    *   Vamos avaliar quem é "mais barato" atirar para a memória:
-     *       o próprio bestNode ou um dos seus vizinhos que já está a ocupar os registos!
+    * @brief Runs a custom register allocation strategy.
+    *
+    * Uses a cost heuristic defined as: Cost = (Live Range Size) / (Node Degree + 1).
+    * Evaluates whether it is cheaper to spill the current best node or one of its
+    * neighbors that is already occupying a register.
     */
     void runFreeRegisterAllocation();
 
