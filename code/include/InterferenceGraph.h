@@ -49,7 +49,7 @@ public:
      * * Updates the assignedRegister field of each Web structure based on the color
      * of its corresponding vertex in the graph.
      */
-    void createResults();
+    void updateAssignedRegisters();
 
     /**
      * @brief Retrieves the underlying graph object.

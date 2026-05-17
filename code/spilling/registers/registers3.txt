@@ -1,0 +1,2 @@
+Registers: 3
+Algorithm: spilling, 1

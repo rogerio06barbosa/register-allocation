@@ -13,6 +13,7 @@
 
 #include <fstream>
 #include <filesystem>
+#include <map>
 
 using namespace std;
 
@@ -73,6 +74,55 @@ void RegisterAllocator::splitWeb(const Web& original, Web& lo, Web& hi, int& nex
     for (int i = half; i < lines.size(); i++) hi.lr.lines.insert(lines[i]);
     hi.lr.beginLive = -1;
     hi.lr.endLive = original.lr.endLive;
+}
+
+Vertex<Web>* RegisterAllocator::selectMaxDSaturVertex() {
+    Vertex<Web>* bestNode = nullptr;
+    int maxSatDegree = -1;
+    int maxDegree = -1;
+
+    for (auto v : ig.getGraph().getVertexSet()) {
+        if (v->getColor() != -1) continue;
+
+        std::set<int> neighborColors;
+        for (auto e : v->getAdj()) {
+            auto w = e->getDest();
+            if (w != nullptr && w->getColor() >= 0) {
+                neighborColors.insert(w->getColor());
+            }
+        }
+
+        int satDegree = neighborColors.size();
+        int activeDegree = getActualActiveDegree(v);
+
+        if (satDegree > maxSatDegree ||
+           (satDegree == maxSatDegree && activeDegree > maxDegree)) {
+            maxSatDegree = satDegree;
+            maxDegree = activeDegree;
+            bestNode = v;
+           }
+    }
+    return bestNode;
+}
+
+void RegisterAllocator::applyDSaturSpillingHeuristic(Vertex<Web>* node) {
+    Vertex<Web>* toSpill = node;
+    double minCost = (double)node->getInfo().lr.lines.size() / (node->getAdj().size() + 1.0);
+
+    for (auto e : node->getAdj()) {
+        if (e == nullptr) continue;
+        auto w = e->getDest();
+
+        if (w != nullptr && w->getColor() >= 0) {
+            double cost = (double)w->getInfo().lr.lines.size() / (w->getAdj().size() + 1.0);
+            if (cost < minCost) {
+                minCost = cost;
+                toSpill = w;
+            }
+        }
+    }
+
+    toSpill->setColor(-2);
 }
 
 void RegisterAllocator::loadData(const vector<Variable>& vars, const CompilerConfig& cfg) {
@@ -148,7 +198,7 @@ void RegisterAllocator::runBasicRegisterAllocation() {
     if (numColorsUsed == -1) {
         handleAllocationFailure("Assignment to the provided number of registers was not possible.");
     } else {
-        ig.createResults();
+        ig.updateAssignedRegisters();
         config.numRegisters = numColorsUsed;
     }
 }
@@ -167,7 +217,7 @@ void RegisterAllocator::runSpillingRegisterAllocation() {
     if (numColorsUsed == -1) {
         handleAllocationFailure("Spilling allocation failed. Provided K limit was not enough.");
     } else {
-        ig.createResults();
+        ig.updateAssignedRegisters();
         config.numRegisters = numColorsUsed;
     }
 }
@@ -187,7 +237,7 @@ void RegisterAllocator::runSplittingRegisterAllocation() {
 
         int result = greedyGraphColoringAlgorithm(&ig.getGraph(), N);
 
-        ig.createResults();
+        ig.updateAssignedRegisters();
         active = ig.getWebs();
 
         for (auto& w : active) {
@@ -228,8 +278,41 @@ void RegisterAllocator::runSplittingRegisterAllocation() {
 }
 
 void RegisterAllocator::runFreeRegisterAllocation() {
+    for (auto& web : ig.getWebs()) {
+        web.assignedRegister = -1;
+    }
 
+    ig.build();
 
+    int N = config.numRegisters;
+    int minColorUsed = -1;
+
+    for (auto v : ig.getGraph().getVertexSet()) {
+        v->setColor(-1);
+        v->setRemoved(false);
+    }
+
+    while (true) {
+        Vertex<Web>* bestNode = selectMaxDSaturVertex();
+
+        if (bestNode == nullptr) break;
+
+        int assignedReg = findAvailableColor(bestNode, N);
+
+        if (assignedReg != -1) {
+            bestNode->setColor(assignedReg);
+            if (assignedReg > minColorUsed) minColorUsed = assignedReg;
+        }
+        else {
+            applyDSaturSpillingHeuristic(bestNode);
+        }
+    }
+
+    ig.updateAssignedRegisters();
+
+    if (minColorUsed != -1) {
+        config.numRegisters = minColorUsed + 1;
+    }
 }
 
 void RegisterAllocator::writeOutput(const string& outputFile) {

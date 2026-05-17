@@ -17,6 +17,9 @@
 template <class T>
 int getActualActiveDegree(Vertex<T>* v);
 
+template <class T>
+int findAvailableColor(Vertex<T>* node, int maxRegisters);
+
 /**
  * @brief Executes the greedy graph coloring algorithm (Chaitin's algorithm approach).
  * * Iteratively removes vertices with degree < N, pushing them to a stack. If no such

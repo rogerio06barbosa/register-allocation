@@ -1,0 +1,2 @@
+Registers: 2
+Algorithm: splitting, 2

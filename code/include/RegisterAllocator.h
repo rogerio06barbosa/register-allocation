@@ -68,6 +68,10 @@ class RegisterAllocator {
      */
     void splitWeb(const Web& original, Web& lo, Web& hi, int& nextId);
 
+    Vertex<Web>* selectMaxDSaturVertex();
+
+    void applyDSaturSpillingHeuristic(Vertex<Web>* node);
+
     /**
      * @brief Handles allocation failures gracefully.
      * * Outputs a warning message and resets register assignments to -1, ensuring
@@ -131,8 +135,9 @@ public:
     /**
      * @brief Runs a custom register allocation strategy.
      *
-     * Free to use any approach as long as interfering webs are never
-     * assigned the same register.
+    *  Heurística de Custo: Custo = (Tamanho do Live Range) / (Grau do Nó + 1)
+    *   Vamos avaliar quem é "mais barato" atirar para a memória:
+     *       o próprio bestNode ou um dos seus vizinhos que já está a ocupar os registos!
     */
     void runFreeRegisterAllocation();
 

@@ -20,7 +20,30 @@ int getActualActiveDegree(Vertex<T>* v) {
 }
 
 template <class T>
+int findAvailableColor(Vertex<T>* node, int maxRegisters) {
+	std::set<int> usedColors;
+
+	for (auto e : node->getAdj()) {
+		if (e == nullptr) continue;
+		auto w = e->getDest();
+
+		if (w != nullptr && !w->isRemoved() && w->getColor() >= 0) {
+			usedColors.insert(w->getColor());
+		}
+	}
+
+	for (int r = 0; r < maxRegisters; ++r) {
+		if (usedColors.find(r) == usedColors.end()) {
+			return r;
+		}
+	}
+
+	return -1;
+}
+
+template <class T>
 int greedyGraphColoringAlgorithm(Graph<T> *g, int n) {
+	// 1. Clearing cliques
 	stack<Vertex<T> *> s;
 	int nodes_remaining = 0;
 	int minColorsUsed = -1;
@@ -66,6 +89,7 @@ int greedyGraphColoringAlgorithm(Graph<T> *g, int n) {
 		}
 	}
 
+	// 2. Coloring phase
 	while (!s.empty()) {
 		Vertex<T> *v = s.top();
 		s.pop();
@@ -75,38 +99,16 @@ int greedyGraphColoringAlgorithm(Graph<T> *g, int n) {
 		}
 
 		v->setRemoved(false);
-		int curr_color = 0;
-		bool color_assigned = false;
 
-		while (!color_assigned) {
-			bool conflict = false;
+		int assignedColor = findAvailableColor(v, n);
 
-			for (auto e : v->getAdj()) {
-				if (e == nullptr) continue;
-				Vertex<T> *w = e->getDest();
-				if (w == nullptr || w->isRemoved()) continue;
+		if (assignedColor == -1) {
+			return -1;
+		}
 
-				if (w->getColor() == -1 || w->getColor() == -2) continue;
-
-				if (w->getColor() == curr_color && w->getColor() != -1) {
-					conflict = true;
-					break;
-				}
-			}
-
-			if (!conflict) {
-				v->setColor(curr_color);
-				color_assigned = true;
-				if (curr_color > minColorsUsed) {
-					minColorsUsed = curr_color;
-				}
-			} else {
-				curr_color++;
-
-				if (curr_color >= n) {
-					return -1;
-				}
-			}
+		v->setColor(assignedColor);
+		if (assignedColor > minColorsUsed) {
+			minColorsUsed = assignedColor;
 		}
 	}
 
@@ -157,3 +159,5 @@ int spillingGraphColoringAlgorithm(Graph<T> *g, int n, int k) {
 
 template int greedyGraphColoringAlgorithm<Web>(Graph<Web>* g, int n);
 template int spillingGraphColoringAlgorithm<Web>(Graph<Web>* g, int n, int k);
+template int getActualActiveDegree<Web>(Vertex<Web>* v);
+template int findAvailableColor<Web>(Vertex<Web>* node, int maxRegisters);

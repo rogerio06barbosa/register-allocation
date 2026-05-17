@@ -54,11 +54,21 @@ void Menu::displayData() {
 }
 
 void Menu::loadData() {
-    cout << "\n  Enter ranges file name (e.g. 'ranges1.txt'): ";
-    string ranges_file;
-    cin >> ranges_file;
+    cout << "\n  Enter ranges path name '<algo>/ranges<n>.txt' (e.g. 'basic/ranges2.txt' or 'splitting/ranges1.txt'): ";
+    string input_path;
+    cin >> input_path;
+    string path_ranges;
+    size_t pos = input_path.find('/');
+    string algo;
 
-    string path_ranges = "../basic/ranges/" + ranges_file;
+    if (pos != string::npos) {
+        algo = input_path.substr(0, pos);
+        string filename = input_path.substr(pos + 1);
+        path_ranges = "../" + algo + "/ranges/" + filename;
+    } else {
+        cout << "  [Warning] Format without path detected. Execute 'basic' algorithm by default.\n";
+        path_ranges = "../basic/ranges/" + input_path;
+    }
 
     if (!checkTXT_Format(path_ranges)) {
         cerr << "  Error: file must have a .txt extension.\n";
@@ -68,8 +78,7 @@ void Menu::loadData() {
     cout << "\n  Enter registers file name (e.g. 'registers1.txt'): ";
     string registers_file;
     cin >> registers_file;
-
-    string path_registers = "../basic/registers/" + registers_file;
+    string path_registers = "../" + algo + "/registers/" + registers_file;
 
     if (!checkTXT_Format(path_registers)) {
         cerr << "  Error: file must have a .txt extension.\n";
@@ -151,21 +160,30 @@ int Menu::runBatchMode(int argc, char* argv[]) {
     displayData();
 
     RegisterAllocator ra;
+
+    ra.loadData(variables, config);
+    ra.buildWebs();
+
+    string finalOutput;
+
     if (config.algorithm == "basic" || config.algorithm.empty()) {
-        outputFile = "basic/output/" + outputFile;
+        finalOutput = "basic/output/" + outputFile;
         ra.runBasicRegisterAllocation();
     } else if (config.algorithm == "spilling") {
-        outputFile = "spilling/output/" + outputFile;
+        finalOutput = "spilling/output/" + outputFile;
         ra.runSpillingRegisterAllocation();
     } else if (config.algorithm == "splitting") {
-        outputFile = "splitting/output/" + outputFile;
+        finalOutput = "splitting/output/" + outputFile;
         ra.runSplittingRegisterAllocation();
     } else if (config.algorithm == "free") {
-        outputFile = "free/output/" + outputFile;
+        finalOutput = "free/output/" + outputFile;
         ra.runFreeRegisterAllocation();
     } else {
         cerr << "Warning: unknown algorithm " << config.algorithm << "\n";
     }
+
+    ra.writeOutput(finalOutput);
+    cout << "Batch mode: Results safely exported to '" << finalOutput << "'\n";
 
     return 0;
 }
@@ -205,23 +223,26 @@ void Menu::runInterfaceMode() {
 
                     cout << "  [System] Detecting algorithm from config: '" << algo << "'\n";
 
+                    string baseFileName = outputFile.empty() ? "allocation.txt" : outputFile;
+                    string finalOutput;
+
                     if (algo == "basic" || algo.empty()) {
-                        outputFile = "../basic/output/" + outputFile;
+                        finalOutput = "../basic/output/" + baseFileName;
                         cout << "   [Basic] Running Basic Register Allocation...\n";
                         ra.runBasicRegisterAllocation();
                     }
                     else if (algo == "spilling") {
-                        outputFile = "../spilling/output/" + outputFile;
+                        finalOutput = "../spilling/output/" + baseFileName;
                         cout << "   [Spilling] Running Register Allocation with Spilling (K=" << config.algorithmParam << ")...\n";
                         ra.runSpillingRegisterAllocation();
                     }
                     else if (algo == "splitting") {
-                        outputFile = "../splitting/output/" + outputFile;
+                        finalOutput = "../splitting/output/" + baseFileName;
                         cout << "   [Splitting] Running Register Allocation with Splitting (K=" << config.algorithmParam << ")...\n";
                         ra.runSplittingRegisterAllocation();
                     }
                     else if (algo == "free") {
-                        outputFile = "../free/output/" + outputFile;
+                        finalOutput = "../free/output/" + baseFileName;
                         cout << "   [Free] Running Free Register Allocation...\n";
                         ra.runFreeRegisterAllocation();
                     }
@@ -230,7 +251,6 @@ void Menu::runInterfaceMode() {
                         break;
                     }
 
-                    string finalOutput = outputFile.empty() ? "allocation.txt" : outputFile;
                     ra.writeOutput(finalOutput);
                     cout << "  [Success] Results safely exported to '" << finalOutput << endl;
                 }

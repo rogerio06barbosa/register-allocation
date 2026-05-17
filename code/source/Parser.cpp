@@ -121,13 +121,25 @@ void readInputFiles(const string &rangesFile, const string &registersFile, vecto
         if (colonPos != string::npos) {
             string key = trim(trimmedLine.substr(0, colonPos));
             string val = trim(trimmedLine.substr(colonPos + 1));
-            if (key == "registers") config.numRegisters = stoi(val);
+
+            for(char &c : key) c = tolower(c);
+
+            if (key == "registers") {
+                config.numRegisters = stoi(val);
+            }
             else if (key == "algorithm") {
                 size_t comma = val.find(',');
                 if (comma != string::npos) {
                     config.algorithm = trim(val.substr(0, comma));
+
+                    for(char &c : config.algorithm) c = tolower(c);
+
                     config.algorithmParam = stoi(trim(val.substr(comma + 1)));
-                } else { config.algorithm = val; }
+                } else {
+                    config.algorithm = val;
+
+                    for(char &c : config.algorithm) c = tolower(c);
+                }
             }
         }
     }

@@ -56,7 +56,7 @@ void InterferenceGraph::build() {
     cout << "Interference graph built with " << webs.size() << " nodes" << endl;
 }
 
-void InterferenceGraph::createResults() {
+void InterferenceGraph::updateAssignedRegisters() {
     for (auto v : graph.getVertexSet()) {
         if (v == nullptr) continue;
 
