@@ -29,6 +29,9 @@
 
 using namespace std;
 
+/**
+ * @brief Provides the interactive and batch-mode interface for the register allocation tool.
+ */
 class Menu {
     std::vector<Variable> variables;
     CompilerConfig config;

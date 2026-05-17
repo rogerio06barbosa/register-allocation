@@ -1,0 +1,37 @@
+\doxysection{code/\+include/\+\+Menu.h File Reference}
+\hypertarget{_menu_8h}{}\label{_menu_8h}\index{code/include/Menu.h@{code/include/Menu.h}}
+
+
+Entry point for the Register Allocation Tool.  
+
+
+{\ttfamily \+\#include $<$vector$>$}\newline
+{\ttfamily \+\#include "{}Register\+Allocator.\+h"{}}\newline
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \doxymbox{\hyperlink{class_menu}{Menu}}
+\begin{DoxyCompactList}\small\item\em Provides the interactive and batch-\/mode interface for the register allocation tool. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Entry point for the Register Allocation Tool. 
+
+Supports two modes:\+
+\begin{DoxyItemize}
+\item Interactive menu mode (default)
+\item Batch mode:\+ ./\+\+Program -\/b ranges.\+txt registers.\+txt allocation.\+txt
+\end{DoxyItemize}
+
+The menu exposes all register allocation functionalities:\+
+\begin{DoxyEnumerate}
+\item Load input data
+\item Display loaded variables and live ranges
+\item Basic register allocation
+\item Register allocation with web spilling
+\item Register allocation with web splitting
+\item Custom (free) register allocation
+\end{DoxyEnumerate}
+\begin{DoxyEnumerate}
+\item Exit 
+\end{DoxyEnumerate}

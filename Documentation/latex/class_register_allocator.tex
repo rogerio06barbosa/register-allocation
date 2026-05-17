@@ -1,0 +1,158 @@
+\doxysection{Register\+Allocator Class Reference}
+\hypertarget{class_register_allocator}{}\label{class_register_allocator}\index{RegisterAllocator@{RegisterAllocator}}
+
+
+Orchestrates the full register allocation pipeline using graph coloring.  
+
+
+
+
+{\ttfamily \+\#include $<$Register\+Allocator.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{class_register_allocator_a474ea9f6f942d099511538bb19ae1cda}\label{class_register_allocator_a474ea9f6f942d099511538bb19ae1cda} 
+{\bfseries Register\+Allocator} ()
+\begin{DoxyCompactList}\small\item\em Default constructor for \doxylink{class_register_allocator}{Register\+Allocator}. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{class_register_allocator_a1fa94b01cade9840e18c3ab27e275a42}{load\+Data}} (const vector$<$ \doxymbox{\hyperlink{struct_variable}{Variable}} $>$ \&vars, const \doxymbox{\hyperlink{struct_compiler_config}{Compiler\+Config}} \&cfg)
+\begin{DoxyCompactList}\small\item\em Loads variable data and configuration settings into the allocator. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{class_register_allocator_ab385cea8aa6572e9bd99600ea26d1e30}{build\+Webs}} ()
+\begin{DoxyCompactList}\small\item\em Constructs webs based on the provided variable live ranges. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{class_register_allocator_adb97d51375182c72aff01510f065ea71}{run\+Basic\+Register\+Allocation}} ()
+\begin{DoxyCompactList}\small\item\em Runs the basic (greedy) graph-\/coloring register allocation. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{class_register_allocator_a14a3a53cf3055b8e1215e769b55207bd}{run\+Spilling\+Register\+Allocation}} ()
+\begin{DoxyCompactList}\small\item\em Runs register allocation with web spilling. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{class_register_allocator_a69a8ce4f4ade9000b63ecf9a2ddeaa02}{run\+Splitting\+Register\+Allocation}} ()
+\begin{DoxyCompactList}\small\item\em Runs register allocation with web splitting. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{class_register_allocator_abf4e658589a4e831d15deba6fed99467}{run\+Free\+Register\+Allocation}} ()
+\begin{DoxyCompactList}\small\item\em Runs a custom register allocation strategy. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{class_register_allocator_aa3978fa8744114e438094dd7da0f3645}{write\+Output}} (const string \&output\+File)
+\begin{DoxyCompactList}\small\item\em Writes the final allocation results to a specified text file. \end{DoxyCompactList}\item 
+const \doxymbox{\hyperlink{class_interference_graph}{Interference\+Graph}} \& \doxymbox{\hyperlink{class_register_allocator_a50151de1cfc957e3db5e9b91fc797f65}{get\+Interference\+Graph}} () const
+\begin{DoxyCompactList}\small\item\em Retrieves the constructed interference graph. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Orchestrates the full register allocation pipeline using graph coloring. 
+
+\label{doc-func-members}
+\Hypertarget{class_register_allocator_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_register_allocator_ab385cea8aa6572e9bd99600ea26d1e30}\index{RegisterAllocator@{RegisterAllocator}!buildWebs@{buildWebs}}
+\index{buildWebs@{buildWebs}!RegisterAllocator@{RegisterAllocator}}
+\doxysubsubsection{\texorpdfstring{buildWebs()}{buildWebs()}}
+{\footnotesize\ttfamily \label{class_register_allocator_ab385cea8aa6572e9bd99600ea26d1e30} 
+void Register\+Allocator::\+build\+Webs (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Constructs webs based on the provided variable live ranges. 
+
+
+\begin{DoxyItemize}
+\item Combines connected/\+overlapping live ranges of the same variable into cohesive Webs, assigning unique IDs for graph construction. 
+\end{DoxyItemize}\Hypertarget{class_register_allocator_a50151de1cfc957e3db5e9b91fc797f65}\index{RegisterAllocator@{RegisterAllocator}!getInterferenceGraph@{getInterferenceGraph}}
+\index{getInterferenceGraph@{getInterferenceGraph}!RegisterAllocator@{RegisterAllocator}}
+\doxysubsubsection{\texorpdfstring{getInterferenceGraph()}{getInterferenceGraph()}}
+{\footnotesize\ttfamily \label{class_register_allocator_a50151de1cfc957e3db5e9b91fc797f65} 
+const \doxymbox{\hyperlink{class_interference_graph}{Interference\+Graph}} \& Register\+Allocator::\+get\+Interference\+Graph (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Retrieves the constructed interference graph. 
+
+\begin{DoxyReturn}{Returns}
+A constant reference to the underlying \doxylink{class_interference_graph}{Interference\+Graph}. 
+\end{DoxyReturn}
+\Hypertarget{class_register_allocator_a1fa94b01cade9840e18c3ab27e275a42}\index{RegisterAllocator@{RegisterAllocator}!loadData@{loadData}}
+\index{loadData@{loadData}!RegisterAllocator@{RegisterAllocator}}
+\doxysubsubsection{\texorpdfstring{loadData()}{loadData()}}
+{\footnotesize\ttfamily \label{class_register_allocator_a1fa94b01cade9840e18c3ab27e275a42} 
+void Register\+Allocator::\+load\+Data (\begin{DoxyParamCaption}\item[{const vector$<$ \doxymbox{\hyperlink{struct_variable}{Variable}} $>$ \&}]{vars}{, }\item[{const \doxymbox{\hyperlink{struct_compiler_config}{Compiler\+Config}} \&}]{cfg}{}\end{DoxyParamCaption})}
+
+
+
+Loads variable data and configuration settings into the allocator. 
+
+
+\begin{DoxyItemize}
+\item 
+\begin{DoxyParams}{Parameters}
+{\em vars} & The vector of parsed variables and their live ranges. \\
+\hline
+{\em cfg} & The configuration settings (registers, algorithm type, k value). \\
+\hline
+\end{DoxyParams}
+
+\end{DoxyItemize}\Hypertarget{class_register_allocator_adb97d51375182c72aff01510f065ea71}\index{RegisterAllocator@{RegisterAllocator}!runBasicRegisterAllocation@{runBasicRegisterAllocation}}
+\index{runBasicRegisterAllocation@{runBasicRegisterAllocation}!RegisterAllocator@{RegisterAllocator}}
+\doxysubsubsection{\texorpdfstring{runBasicRegisterAllocation()}{runBasicRegisterAllocation()}}
+{\footnotesize\ttfamily \label{class_register_allocator_adb97d51375182c72aff01510f065ea71} 
+void Register\+Allocator::\+run\+Basic\+Register\+Allocation (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Runs the basic (greedy) graph-\/coloring register allocation. 
+
+Attempts to colour the interference graph with the configured number of registers using the greedy algorithm described in the project spec. Reports failure to the console if allocation is infeasible.
+
+Time Complexity:\+ O(V + E) per iteration of the Chaitin-\/style simplification, repeated at most V times → O(V\texorpdfstring{$^\wedge$}{\string^}2 + VE) overall. \Hypertarget{class_register_allocator_abf4e658589a4e831d15deba6fed99467}\index{RegisterAllocator@{RegisterAllocator}!runFreeRegisterAllocation@{runFreeRegisterAllocation}}
+\index{runFreeRegisterAllocation@{runFreeRegisterAllocation}!RegisterAllocator@{RegisterAllocator}}
+\doxysubsubsection{\texorpdfstring{runFreeRegisterAllocation()}{runFreeRegisterAllocation()}}
+{\footnotesize\ttfamily \label{class_register_allocator_abf4e658589a4e831d15deba6fed99467} 
+void Register\+Allocator::\+run\+Free\+Register\+Allocation (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Runs a custom register allocation strategy. 
+
+Free to use any approach as long as interfering webs are never assigned the same register. \Hypertarget{class_register_allocator_a14a3a53cf3055b8e1215e769b55207bd}\index{RegisterAllocator@{RegisterAllocator}!runSpillingRegisterAllocation@{runSpillingRegisterAllocation}}
+\index{runSpillingRegisterAllocation@{runSpillingRegisterAllocation}!RegisterAllocator@{RegisterAllocator}}
+\doxysubsubsection{\texorpdfstring{runSpillingRegisterAllocation()}{runSpillingRegisterAllocation()}}
+{\footnotesize\ttfamily \label{class_register_allocator_a14a3a53cf3055b8e1215e769b55207bd} 
+void Register\+Allocator::\+run\+Spilling\+Register\+Allocation (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Runs register allocation with web spilling. 
+
+If the basic algorithm fails, selects up to K webs to spill to memory (K = config.\+algorithm\+Param) and retries colouring on the reduced graph.
+
+Time Complexity:\+ Same as basic per attempt; repeated up to K times → O(\+K \texorpdfstring{$\ast$}{*} V\texorpdfstring{$^\wedge$}{\string^}2). \Hypertarget{class_register_allocator_a69a8ce4f4ade9000b63ecf9a2ddeaa02}\index{RegisterAllocator@{RegisterAllocator}!runSplittingRegisterAllocation@{runSplittingRegisterAllocation}}
+\index{runSplittingRegisterAllocation@{runSplittingRegisterAllocation}!RegisterAllocator@{RegisterAllocator}}
+\doxysubsubsection{\texorpdfstring{runSplittingRegisterAllocation()}{runSplittingRegisterAllocation()}}
+{\footnotesize\ttfamily \label{class_register_allocator_a69a8ce4f4ade9000b63ecf9a2ddeaa02} 
+void Register\+Allocator::\+run\+Splitting\+Register\+Allocation (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Runs register allocation with web splitting. 
+
+If the basic algorithm fails, selects up to K webs to split into sub-\/webs (K = config.\+algorithm\+Param) and retries colouring.
+
+Time Complexity:\+ O(\+K \texorpdfstring{$\ast$}{*} V\texorpdfstring{$^\wedge$}{\string^}2) in the worst case. \Hypertarget{class_register_allocator_aa3978fa8744114e438094dd7da0f3645}\index{RegisterAllocator@{RegisterAllocator}!writeOutput@{writeOutput}}
+\index{writeOutput@{writeOutput}!RegisterAllocator@{RegisterAllocator}}
+\doxysubsubsection{\texorpdfstring{writeOutput()}{writeOutput()}}
+{\footnotesize\ttfamily \label{class_register_allocator_aa3978fa8744114e438094dd7da0f3645} 
+void Register\+Allocator::\+write\+Output (\begin{DoxyParamCaption}\item[{const string \&}]{output\+File}{}\end{DoxyParamCaption})}
+
+
+
+Writes the final allocation results to a specified text file. 
+
+
+\begin{DoxyItemize}
+\item Formats the output according to the project specifications, listing webs, their instruction ranges, and the final register mapping.
+\item 
+\begin{DoxyParams}{Parameters}
+{\em output\+File} & The file path where the results will be saved. \\
+\hline
+\end{DoxyParams}
+
+\end{DoxyItemize}
+
+The documentation for this class was generated from the following files:\+\begin{DoxyCompactItemize}
+\item 
+code/\+include/\+Register\+Allocator.\+h\item 
+code/\+source/\+\doxymbox{\hyperlink{_register_allocator_8cpp}{Register\+Allocator.\+cpp}}\end{DoxyCompactItemize}

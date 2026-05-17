@@ -1,0 +1,49 @@
+\doxysection{Menu.\+h}
+\hypertarget{_menu_8h_source}{}\label{_menu_8h_source}\index{code/include/Menu.h@{code/include/Menu.h}}
+\doxymbox{\hyperlink{_menu_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//}}
+\DoxyCodeLine{00002\ \textcolor{comment}{//\ Created\ by\ roger\ on\ 15/05/2026.}}
+\DoxyCodeLine{00003\ \textcolor{comment}{//}}
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#ifndef\ DA2026\_PRJ2\_T07\_G01\_MENU\_H}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#define\ DA2026\_PRJ2\_T07\_G01\_MENU\_H}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00026\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00028\ \textcolor{preprocessor}{\#include\ "{}RegisterAllocator.h"{}}}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00030\ \textcolor{keyword}{using\ namespace\ }std;}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00035\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{class_menu}{Menu}}\ \{}
+\DoxyCodeLine{00036\ \ \ \ \ std::vector<Variable>\ variables;}
+\DoxyCodeLine{00037\ \ \ \ \ \doxymbox{\hyperlink{struct_compiler_config}{CompilerConfig}}\ config;}
+\DoxyCodeLine{00038\ \ \ \ \ std::string\ inputRangesFile;}
+\DoxyCodeLine{00039\ \ \ \ \ std::string\ inputRegistersFile;}
+\DoxyCodeLine{00040\ \ \ \ \ std::string\ outputFile;}
+\DoxyCodeLine{00041\ \ \ \ \ \textcolor{keywordtype}{bool}\ dataLoaded\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00042\ }
+\DoxyCodeLine{00047\ \ \ \ \ \textcolor{keywordtype}{void}\ printSeparator(\textcolor{keywordtype}{char}\ c\ =\ \textcolor{charliteral}{'-\/'},\ \textcolor{keywordtype}{int}\ width\ =\ 60);}
+\DoxyCodeLine{00048\ }
+\DoxyCodeLine{00050\ \ \ \ \ \textcolor{keywordtype}{void}\ printBanner();}
+\DoxyCodeLine{00051\ }
+\DoxyCodeLine{00053\ \ \ \ \ \textcolor{keywordtype}{void}\ displayData();}
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00056\ \ \ \ \ \textcolor{keywordtype}{void}\ loadData();}
+\DoxyCodeLine{00057\ }
+\DoxyCodeLine{00059\ \ \ \ \ \textcolor{keywordtype}{void}\ setOutputFile();}
+\DoxyCodeLine{00060\ }
+\DoxyCodeLine{00064\ \ \ \ \ \textcolor{keywordtype}{bool}\ requireData();}
+\DoxyCodeLine{00065\ }
+\DoxyCodeLine{00067\ \ \ \ \ \textcolor{keywordtype}{void}\ printMainMenu();}
+\DoxyCodeLine{00068\ }
+\DoxyCodeLine{00069\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00081\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{class_menu_a178b029828e6995dda6819b5a4329013}{runBatchMode}}(\textcolor{keywordtype}{int}\ argc,\ \textcolor{keywordtype}{char}*\ argv[]);}
+\DoxyCodeLine{00082\ }
+\DoxyCodeLine{00088\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_menu_a4839b46f3ebf03188349d2fedd1f4b9a}{runInterfaceMode}}();}
+\DoxyCodeLine{00089\ \};}
+\DoxyCodeLine{00090\ }
+\DoxyCodeLine{00091\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//DA2026\_PRJ2\_T07\_G01\_MENU\_H}}
+
+\end{DoxyCode}

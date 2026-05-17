@@ -13,6 +13,9 @@ using namespace std;
 
 struct Web;
 
+/**
+ * @brief Models the interference between variable webs as an undirected graph.
+ */
 class InterferenceGraph {
     Graph<Web> graph;
     vector<Web> webs;

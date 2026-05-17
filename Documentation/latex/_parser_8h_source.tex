@@ -1,0 +1,29 @@
+\doxysection{Parser.\+h}
+\hypertarget{_parser_8h_source}{}\label{_parser_8h_source}\index{code/include/Parser.h@{code/include/Parser.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//}}
+\DoxyCodeLine{00002\ \textcolor{comment}{//\ Created\ by\ Daniel\ on\ 13/05/2026.}}
+\DoxyCodeLine{00003\ \textcolor{comment}{//}}
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#ifndef\ DA2026\_PRJ2\_T07\_G01\_PARSER\_H}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#define\ DA2026\_PRJ2\_T07\_G01\_PARSER\_H}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ "{}RegisterAllocator.h"{}}}
+\DoxyCodeLine{00009\ }
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ \textcolor{keyword}{using\ namespace\ }std;}
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00020\ \textcolor{keywordtype}{string}\ trim(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ str);}
+\DoxyCodeLine{00021\ }
+\DoxyCodeLine{00027\ \textcolor{keywordtype}{bool}\ checkTXT\_Format(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\ \&fname);}
+\DoxyCodeLine{00028\ }
+\DoxyCodeLine{00037\ \textcolor{keywordtype}{void}\ readInputFiles(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\ \&rangesFile,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\ \&registersFile,\ vector<Variable>\ \&variables,\ \doxymbox{\hyperlink{struct_compiler_config}{CompilerConfig}}\ \&config);}
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00048\ \textcolor{keywordtype}{bool}\ parseLiveRangeLine(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\ \&line,\ \textcolor{keywordtype}{string}\ \&varName,\ \doxymbox{\hyperlink{struct_live_range}{LiveRange}}\ \&liveRange);}
+\DoxyCodeLine{00049\ }
+\DoxyCodeLine{00050\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ DA2026\_PRJ2\_T07\_G01\_PARSER\_H}}
+
+\end{DoxyCode}

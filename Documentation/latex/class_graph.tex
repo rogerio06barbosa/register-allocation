@@ -1,0 +1,273 @@
+\doxysection{Graph\texorpdfstring{$<$}{<} T \texorpdfstring{$>$}{>} Class Template Reference}
+\hypertarget{class_graph}{}\label{class_graph}\index{Graph$<$ T $>$@{Graph$<$ T $>$}}
+
+
+Represents a directed weighted graph using an adjacency list.  
+
+
+
+
+{\ttfamily \+\#include $<$Graph.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{class_graph_a43eab1460b5c8ceaa526b40e56a0fb0c}\label{class_graph_a43eab1460b5c8ceaa526b40e56a0fb0c} 
+{\bfseries \texorpdfstring{$\sim$}{\string~}\+Graph} ()
+\begin{DoxyCompactList}\small\item\em Destructor. Frees all allocated vertex and edge memory. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{class_vertex}{Vertex}}$<$ T $>$ \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{class_graph_a8b7b7465fbfd562e2a469f90a437ab75}{find\+Vertex}} (const T \&in) const
+\begin{DoxyCompactList}\small\item\em Finds a vertex with the given content. \end{DoxyCompactList}\item 
+bool \doxymbox{\hyperlink{class_graph_a00be284ea2be3b3d0f0d2e493b70245b}{add\+Vertex}} (const T \&in)
+\begin{DoxyCompactList}\small\item\em Adds a vertex with the given content to the graph. \end{DoxyCompactList}\item 
+bool \doxymbox{\hyperlink{class_graph_af9c903104ad69a7782979fa9caedf163}{remove\+Vertex}} (const T \&in)
+\begin{DoxyCompactList}\small\item\em Removes the vertex with the given content and all its edges. \end{DoxyCompactList}\item 
+bool \doxymbox{\hyperlink{class_graph_ac61af3aafe6277215f5a3b3cc7d58ce2}{add\+Edge}} (const T \&sourc, const T \&dest, double w)
+\begin{DoxyCompactList}\small\item\em Adds a directed edge between two vertices. \end{DoxyCompactList}\item 
+bool \doxymbox{\hyperlink{class_graph_a4fb3c8c3aa4b734955b5052181a7c0b1}{add\+Edge}} (const T \&sourc, const T \&dest, double w, int match\+Domain)
+\begin{DoxyCompactList}\small\item\em Adds a directed edge between two vertices with a match domain. \end{DoxyCompactList}\item 
+bool \doxymbox{\hyperlink{class_graph_a8949d071d45bf93e171e275462e1007a}{remove\+Edge}} (const T \&source, const T \&dest)
+\begin{DoxyCompactList}\small\item\em Removes a directed edge between two vertices. \end{DoxyCompactList}\item 
+bool \doxymbox{\hyperlink{class_graph_aeb94a42983b1612ddbeade1a2a0132ea}{add\+Bidirectional\+Edge}} (const T \&sourc, const T \&dest, double w)
+\begin{DoxyCompactList}\small\item\em Adds a bidirectional edge between two vertices. \end{DoxyCompactList}\item 
+int \doxymbox{\hyperlink{class_graph_a0853eac15cdf0f06d63f4b8a7820ec71}{get\+Num\+Vertex}} () const
+\begin{DoxyCompactList}\small\item\em Gets the number of vertices in the graph. \end{DoxyCompactList}\item 
+\Hypertarget{class_graph_a696224426bb2dd11eccb30a0f0494db4}\label{class_graph_a696224426bb2dd11eccb30a0f0494db4} 
+void {\bfseries clear} ()
+\begin{DoxyCompactList}\small\item\em Removes all vertices and edges from the graph, freeing all memory. \end{DoxyCompactList}\item 
+std::\+vector$<$ \doxymbox{\hyperlink{class_vertex}{Vertex}}$<$ T $>$ \texorpdfstring{$\ast$}{*} $>$ \doxymbox{\hyperlink{class_graph_a41624b03fcb6bd29e4df574a1ec58541}{get\+Vertex\+Set}} () const
+\begin{DoxyCompactList}\small\item\em Gets all vertices in the graph. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Protected Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+int \doxymbox{\hyperlink{class_graph_a676cdfb976eccfa82b631d2094c1cdac}{find\+Vertex\+Idx}} (const T \&in) const
+\begin{DoxyCompactList}\small\item\em Finds the index of a vertex with the given content. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Protected Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{class_graph_a26b3a6b9c61f02f5b2cd38ad4c6a4953}\label{class_graph_a26b3a6b9c61f02f5b2cd38ad4c6a4953} 
+std::\+vector$<$ \doxymbox{\hyperlink{class_vertex}{Vertex}}$<$ T $>$ \texorpdfstring{$\ast$}{*} $>$ {\bfseries vertex\+Set}
+\begin{DoxyCompactList}\small\item\em The set of all vertices in the graph. \end{DoxyCompactList}\item 
+\Hypertarget{class_graph_a4517f4351bc7f0348369b25b7c0b44fe}\label{class_graph_a4517f4351bc7f0348369b25b7c0b44fe} 
+double \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*} {\bfseries dist\+Matrix} = nullptr
+\begin{DoxyCompactList}\small\item\em Distance matrix for Floyd-\/\+Warshall algorithm. \end{DoxyCompactList}\item 
+\Hypertarget{class_graph_afb9524726f8f3cda3115a0d03e3f6e09}\label{class_graph_afb9524726f8f3cda3115a0d03e3f6e09} 
+int \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*} {\bfseries path\+Matrix} = nullptr
+\begin{DoxyCompactList}\small\item\em Path matrix for Floyd-\/\+Warshall algorithm. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\subsubsection*{template$<$class T$>$\newline
+class Graph$<$ T $>$}
+Represents a directed weighted graph using an adjacency list. 
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em T} & The type of the information stored in each vertex. \\
+\hline
+\end{DoxyTemplParams}
+
+
+\label{doc-func-members}
+\Hypertarget{class_graph_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_graph_aeb94a42983b1612ddbeade1a2a0132ea}\index{Graph$<$ T $>$@{Graph$<$ T $>$}!addBidirectionalEdge@{addBidirectionalEdge}}
+\index{addBidirectionalEdge@{addBidirectionalEdge}!Graph$<$ T $>$@{Graph$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{addBidirectionalEdge()}{addBidirectionalEdge()}}
+{\footnotesize\ttfamily \label{class_graph_aeb94a42983b1612ddbeade1a2a0132ea} 
+template$<$class T$>$ \\
+bool \doxymbox{\hyperlink{class_graph}{Graph}}$<$ T $>$::\+add\+Bidirectional\+Edge (\begin{DoxyParamCaption}\item[{const T \&}]{sourc}{, }\item[{const T \&}]{dest}{, }\item[{double}]{w}{}\end{DoxyParamCaption})}
+
+
+
+Adds a bidirectional edge between two vertices. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em sourc} & The content of the first vertex. \\
+\hline
+{\em dest} & The content of the second vertex. \\
+\hline
+{\em w} & The weight of the edges. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if successful, false if either vertex does not exist. 
+\end{DoxyReturn}
+\Hypertarget{class_graph_ac61af3aafe6277215f5a3b3cc7d58ce2}\index{Graph$<$ T $>$@{Graph$<$ T $>$}!addEdge@{addEdge}}
+\index{addEdge@{addEdge}!Graph$<$ T $>$@{Graph$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{addEdge()}{addEdge()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{class_graph_ac61af3aafe6277215f5a3b3cc7d58ce2} 
+template$<$class T$>$ \\
+bool \doxymbox{\hyperlink{class_graph}{Graph}}$<$ T $>$::\+add\+Edge (\begin{DoxyParamCaption}\item[{const T \&}]{sourc}{, }\item[{const T \&}]{dest}{, }\item[{double}]{w}{}\end{DoxyParamCaption})}
+
+
+
+Adds a directed edge between two vertices. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em sourc} & The content of the source vertex. \\
+\hline
+{\em dest} & The content of the destination vertex. \\
+\hline
+{\em w} & The weight (capacity) of the edge. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if successful, false if either vertex does not exist. 
+\end{DoxyReturn}
+\Hypertarget{class_graph_a4fb3c8c3aa4b734955b5052181a7c0b1}\index{Graph$<$ T $>$@{Graph$<$ T $>$}!addEdge@{addEdge}}
+\index{addEdge@{addEdge}!Graph$<$ T $>$@{Graph$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{addEdge()}{addEdge()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{class_graph_a4fb3c8c3aa4b734955b5052181a7c0b1} 
+template$<$class T$>$ \\
+bool \doxymbox{\hyperlink{class_graph}{Graph}}$<$ T $>$::\+add\+Edge (\begin{DoxyParamCaption}\item[{const T \&}]{sourc}{, }\item[{const T \&}]{dest}{, }\item[{double}]{w}{, }\item[{int}]{match\+Domain}{}\end{DoxyParamCaption})}
+
+
+
+Adds a directed edge between two vertices with a match domain. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em sourc} & The content of the source vertex. \\
+\hline
+{\em dest} & The content of the destination vertex. \\
+\hline
+{\em w} & The weight (capacity) of the edge. \\
+\hline
+{\em match\+Domain} & The domain quality of the reviewer-\/submission match. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if successful, false if either vertex does not exist. 
+\end{DoxyReturn}
+\Hypertarget{class_graph_a00be284ea2be3b3d0f0d2e493b70245b}\index{Graph$<$ T $>$@{Graph$<$ T $>$}!addVertex@{addVertex}}
+\index{addVertex@{addVertex}!Graph$<$ T $>$@{Graph$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{addVertex()}{addVertex()}}
+{\footnotesize\ttfamily \label{class_graph_a00be284ea2be3b3d0f0d2e493b70245b} 
+template$<$class T$>$ \\
+bool \doxymbox{\hyperlink{class_graph}{Graph}}$<$ T $>$::\+add\+Vertex (\begin{DoxyParamCaption}\item[{const T \&}]{in}{}\end{DoxyParamCaption})}
+
+
+
+Adds a vertex with the given content to the graph. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em in} & The content for the new vertex. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if successful, false if a vertex with that content already exists. 
+\end{DoxyReturn}
+\Hypertarget{class_graph_a8b7b7465fbfd562e2a469f90a437ab75}\index{Graph$<$ T $>$@{Graph$<$ T $>$}!findVertex@{findVertex}}
+\index{findVertex@{findVertex}!Graph$<$ T $>$@{Graph$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{findVertex()}{findVertex()}}
+{\footnotesize\ttfamily \label{class_graph_a8b7b7465fbfd562e2a469f90a437ab75} 
+template$<$class T$>$ \\
+\doxymbox{\hyperlink{class_vertex}{Vertex}}$<$ T $>$ \texorpdfstring{$\ast$}{*} \doxymbox{\hyperlink{class_graph}{Graph}}$<$ T $>$::\+find\+Vertex (\begin{DoxyParamCaption}\item[{const T \&}]{in}{}\end{DoxyParamCaption}) const}
+
+
+
+Finds a vertex with the given content. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em in} & The content to search for. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Pointer to the vertex if found, nullptr otherwise. 
+\end{DoxyReturn}
+\Hypertarget{class_graph_a676cdfb976eccfa82b631d2094c1cdac}\index{Graph$<$ T $>$@{Graph$<$ T $>$}!findVertexIdx@{findVertexIdx}}
+\index{findVertexIdx@{findVertexIdx}!Graph$<$ T $>$@{Graph$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{findVertexIdx()}{findVertexIdx()}}
+{\footnotesize\ttfamily \label{class_graph_a676cdfb976eccfa82b631d2094c1cdac} 
+template$<$class T$>$ \\
+int \doxymbox{\hyperlink{class_graph}{Graph}}$<$ T $>$::\+find\+Vertex\+Idx (\begin{DoxyParamCaption}\item[{const T \&}]{in}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [protected]}}
+
+
+
+Finds the index of a vertex with the given content. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em in} & The content to search for. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The index of the vertex, or -\/1 if not found. 
+\end{DoxyReturn}
+\Hypertarget{class_graph_a0853eac15cdf0f06d63f4b8a7820ec71}\index{Graph$<$ T $>$@{Graph$<$ T $>$}!getNumVertex@{getNumVertex}}
+\index{getNumVertex@{getNumVertex}!Graph$<$ T $>$@{Graph$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{getNumVertex()}{getNumVertex()}}
+{\footnotesize\ttfamily \label{class_graph_a0853eac15cdf0f06d63f4b8a7820ec71} 
+template$<$class T$>$ \\
+int \doxymbox{\hyperlink{class_graph}{Graph}}$<$ T $>$::\+get\+Num\+Vertex (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Gets the number of vertices in the graph. 
+
+\begin{DoxyReturn}{Returns}
+The vertex count. 
+\end{DoxyReturn}
+\Hypertarget{class_graph_a41624b03fcb6bd29e4df574a1ec58541}\index{Graph$<$ T $>$@{Graph$<$ T $>$}!getVertexSet@{getVertexSet}}
+\index{getVertexSet@{getVertexSet}!Graph$<$ T $>$@{Graph$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{getVertexSet()}{getVertexSet()}}
+{\footnotesize\ttfamily \label{class_graph_a41624b03fcb6bd29e4df574a1ec58541} 
+template$<$class T$>$ \\
+std::\+vector$<$ \doxymbox{\hyperlink{class_vertex}{Vertex}}$<$ T $>$ \texorpdfstring{$\ast$}{*} $>$ \doxymbox{\hyperlink{class_graph}{Graph}}$<$ T $>$::\+get\+Vertex\+Set (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+
+
+Gets all vertices in the graph. 
+
+\begin{DoxyReturn}{Returns}
+Vector of vertex pointers. 
+\end{DoxyReturn}
+\Hypertarget{class_graph_a8949d071d45bf93e171e275462e1007a}\index{Graph$<$ T $>$@{Graph$<$ T $>$}!removeEdge@{removeEdge}}
+\index{removeEdge@{removeEdge}!Graph$<$ T $>$@{Graph$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{removeEdge()}{removeEdge()}}
+{\footnotesize\ttfamily \label{class_graph_a8949d071d45bf93e171e275462e1007a} 
+template$<$class T$>$ \\
+bool \doxymbox{\hyperlink{class_graph}{Graph}}$<$ T $>$::\+remove\+Edge (\begin{DoxyParamCaption}\item[{const T \&}]{source}{, }\item[{const T \&}]{dest}{}\end{DoxyParamCaption})}
+
+
+
+Removes a directed edge between two vertices. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em source} & The content of the source vertex. \\
+\hline
+{\em dest} & The content of the destination vertex. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if successful, false if the edge does not exist. 
+\end{DoxyReturn}
+\Hypertarget{class_graph_af9c903104ad69a7782979fa9caedf163}\index{Graph$<$ T $>$@{Graph$<$ T $>$}!removeVertex@{removeVertex}}
+\index{removeVertex@{removeVertex}!Graph$<$ T $>$@{Graph$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{removeVertex()}{removeVertex()}}
+{\footnotesize\ttfamily \label{class_graph_af9c903104ad69a7782979fa9caedf163} 
+template$<$class T$>$ \\
+bool \doxymbox{\hyperlink{class_graph}{Graph}}$<$ T $>$::\+remove\+Vertex (\begin{DoxyParamCaption}\item[{const T \&}]{in}{}\end{DoxyParamCaption})}
+
+
+
+Removes the vertex with the given content and all its edges. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em in} & The content of the vertex to remove. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if successful, false if the vertex does not exist. 
+\end{DoxyReturn}
+
+
+The documentation for this class was generated from the following file:\+\begin{DoxyCompactItemize}
+\item 
+code/\+include/\+data\+\_\+structures/\+Graph.\+h\end{DoxyCompactItemize}
