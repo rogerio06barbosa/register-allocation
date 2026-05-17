@@ -16,7 +16,64 @@
 
 using namespace std;
 
-RegisterAllocator::RegisterAllocator() {};
+RegisterAllocator::RegisterAllocator() {}
+
+void RegisterAllocator::handleAllocationFailure(const string &message) {
+    cout << "  [Warning] " << message << endl;
+    config.numRegisters = 0;
+    for (auto& web : ig.getWebs()) {
+        web.assignedRegister = -1;
+    }
+}
+
+int RegisterAllocator::findWebToSplit(const vector<Web>& active) {
+    int bestIdx = -1;
+    int bestDegree = -1;
+    int targetId = -1;
+
+    for (auto v : ig.getGraph().getVertexSet()) {
+        if (v == nullptr || v->getColor() == -2) continue;
+
+        const Web& currentWeb = v->getInfo();
+        if (currentWeb.lr.lines.size() < 2) continue;
+
+        int degree = v->getAdj().size();
+
+        if (degree > bestDegree) {
+            bestDegree = degree;
+            targetId = currentWeb.id;
+        }
+    }
+
+    if (targetId != -1) {
+        for (int i = 0; i < active.size(); i++) {
+            if (active[i].id == targetId) {
+                bestIdx = i;
+                break;
+            }
+        }
+    }
+
+    return bestIdx;
+}
+
+void RegisterAllocator::splitWeb(const Web& original, Web& lo, Web& hi, int& nextId) {
+    vector<int> lines(original.lr.lines.begin(), original.lr.lines.end());
+    int half = lines.size() / 2;
+
+    lo = original;
+    lo.lr.lines.clear();
+    for (int i = 0; i < half; i++) lo.lr.lines.insert(lines[i]);
+    lo.lr.beginLive = original.lr.beginLive;
+    lo.lr.endLive = -1;
+
+    hi = original;
+    hi.id = nextId++;
+    hi.lr.lines.clear();
+    for (int i = half; i < lines.size(); i++) hi.lr.lines.insert(lines[i]);
+    hi.lr.beginLive = -1;
+    hi.lr.endLive = original.lr.endLive;
+}
 
 void RegisterAllocator::loadData(const vector<Variable>& vars, const CompilerConfig& cfg) {
     this->variables = vars;
@@ -89,11 +146,7 @@ void RegisterAllocator::runBasicRegisterAllocation() {
     int numColorsUsed = greedyGraphColoringAlgorithm(&ig.getGraph(), config.numRegisters);
 
     if (numColorsUsed == -1) {
-        cout << "  [Warning] Assignment to the provided number of registers was not possible.\n";
-        config.numRegisters = 0;
-        for (auto& web : ig.getWebs()) {
-            web.assignedRegister = -1;
-        }
+        handleAllocationFailure("Assignment to the provided number of registers was not possible.");
     } else {
         ig.createResults();
         config.numRegisters = numColorsUsed;
@@ -112,45 +165,19 @@ void RegisterAllocator::runSpillingRegisterAllocation() {
     int numColorsUsed = spillingGraphColoringAlgorithm(&ig.getGraph(), config.numRegisters, k);
 
     if (numColorsUsed == -1) {
-        cout << "  [Warning] Spilling allocation failed. Provided K limit was not enough.\n";
-        config.numRegisters = 0;
-        for (auto& web : ig.getWebs()) {
-            web.assignedRegister = -1;
-        }
+        handleAllocationFailure("Spilling allocation failed. Provided K limit was not enough.");
     } else {
         ig.createResults();
         config.numRegisters = numColorsUsed;
     }
 }
 
-/**
- * @brief Register allocation with iterative web splitting (T2.3).
- *
- * Strategy:
- *   1. Attempt greedy graph colouring with N registers.
- *   2. If colouring fails, choose the splittable web with the
- *      highest interference degree.
- *   3. Split that web near its median live-range line into two
- *      smaller webs (lo, hi).
- *   4. Replace the original web with the two halves and retry.
- *   5. Repeat until colouring succeeds or the split budget K
- *      is exhausted.
- *
- * Rationale:
- *   Splitting high-interference webs tends to reduce the
- *   chromatic pressure of the interference graph, increasing
- *   the likelihood of successful colouring with the available
- *   registers.
- *
- * Time Complexity: O(K · (V² + V·E))
- */
 void RegisterAllocator::runSplittingRegisterAllocation() {
     int N = config.numRegisters;
     int maxSplits = config.algorithmParam;
 
     vector<Web> active = ig.getWebs();
     int nextId = ig.getWebs().size();
-
     int splitCount = 0;
     bool success = false;
 
@@ -175,65 +202,17 @@ void RegisterAllocator::runSplittingRegisterAllocation() {
 
         if (splitCount >= maxSplits) break;
 
-        int bestIdx = -1;
-        int bestDegree = -1;
-
-        for (int i = 0; i < active.size(); i++) {
-
-            if (active[i].lr.lines.size() < 2)
-                continue;
-
-            int degree = 0;
-
-            for (int j = 0; j < active.size(); j++) {
-
-                if (i == j) continue;
-
-                if (ig.checkWebsInterfere(active[i], active[j]))
-                    degree++;
-            }
-
-            if (degree > bestDegree) {
-                bestDegree = degree;
-                bestIdx = i;
-            }
-        }
+        int bestIdx = findWebToSplit(active);
 
         if (bestIdx == -1) {
             cerr << "No splittable web found.\n";
             break;
         }
 
-        Web original = active[bestIdx];
-
-        vector<int> lines(
-            original.lr.lines.begin(),
-            original.lr.lines.end()
-        );
-
-        int half = lines.size() / 2;
-
-        Web lo = original;
-        lo.lr.lines.clear();
-
-        for (int i = 0; i < half; i++)
-            lo.lr.lines.insert(lines[i]);
-
-        lo.lr.beginLive = *lo.lr.lines.begin();
-        lo.lr.endLive = *lo.lr.lines.rbegin();
-
-        Web hi = original;
-        hi.id = nextId++;
-        hi.lr.lines.clear();
-
-        for (int i = half; i < lines.size(); i++)
-            hi.lr.lines.insert(lines[i]);
-
-        hi.lr.beginLive = *hi.lr.lines.begin();
-        hi.lr.endLive = *hi.lr.lines.rbegin();
+        Web lo, hi;
+        splitWeb(active[bestIdx], lo, hi, nextId);
 
         active.erase(active.begin() + bestIdx);
-
         active.push_back(lo);
         active.push_back(hi);
 
@@ -241,11 +220,12 @@ void RegisterAllocator::runSplittingRegisterAllocation() {
     }
 
     if (!success) {
-        cerr << "Splitting allocation failed.\n";
+        handleAllocationFailure("Splitting allocation failed. Budget exhausted.");
         ig.getWebs() = active;
+    } else {
+        config.numRegisters = N;
     }
 }
-
 
 void RegisterAllocator::runFreeRegisterAllocation() {
 

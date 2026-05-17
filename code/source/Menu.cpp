@@ -97,7 +97,7 @@ void Menu::setOutputFile() {
         fileName = fileName.substr(0, fileName.length() - 4);
     }
 
-    outputFile = "../basic/output/" + fileName + ".txt";
+    outputFile = fileName + ".txt";
 
     cout << "  Output file safely set to '" << outputFile << "'.\n";
 }
@@ -152,12 +152,16 @@ int Menu::runBatchMode(int argc, char* argv[]) {
 
     RegisterAllocator ra;
     if (config.algorithm == "basic" || config.algorithm.empty()) {
+        outputFile = "basic/output/" + outputFile;
         ra.runBasicRegisterAllocation();
     } else if (config.algorithm == "spilling") {
+        outputFile = "spilling/output/" + outputFile;
         ra.runSpillingRegisterAllocation();
     } else if (config.algorithm == "splitting") {
+        outputFile = "splitting/output/" + outputFile;
         ra.runSplittingRegisterAllocation();
     } else if (config.algorithm == "free") {
+        outputFile = "free/output/" + outputFile;
         ra.runFreeRegisterAllocation();
     } else {
         cerr << "Warning: unknown algorithm " << config.algorithm << "\n";
@@ -202,18 +206,22 @@ void Menu::runInterfaceMode() {
                     cout << "  [System] Detecting algorithm from config: '" << algo << "'\n";
 
                     if (algo == "basic" || algo.empty()) {
+                        outputFile = "../basic/output/" + outputFile;
                         cout << "   [Basic] Running Basic Register Allocation...\n";
                         ra.runBasicRegisterAllocation();
                     }
                     else if (algo == "spilling") {
+                        outputFile = "../spilling/output/" + outputFile;
                         cout << "   [Spilling] Running Register Allocation with Spilling (K=" << config.algorithmParam << ")...\n";
                         ra.runSpillingRegisterAllocation();
                     }
                     else if (algo == "splitting") {
+                        outputFile = "../splitting/output/" + outputFile;
                         cout << "   [Splitting] Running Register Allocation with Splitting (K=" << config.algorithmParam << ")...\n";
                         ra.runSplittingRegisterAllocation();
                     }
                     else if (algo == "free") {
+                        outputFile = "../free/output/" + outputFile;
                         cout << "   [Free] Running Free Register Allocation...\n";
                         ra.runFreeRegisterAllocation();
                     }

@@ -5,8 +5,7 @@
 #ifndef DA2026_PRJ2_T07_G01_PARSER_H
 #define DA2026_PRJ2_T07_G01_PARSER_H
 
-#include "BasicBlock.h"
-#include "../include/RegisterAllocator.h"
+#include "RegisterAllocator.h"
 
 #include <string>
 #include <vector>
@@ -28,13 +27,24 @@ string trim(const string& str);
 bool checkTXT_Format(const string &fname);
 
 /**
- * @brief Reads the input file and extracts Instructions and ProgramConfig.
- * @param inputFile The path to the TXT input file to be read.
- * @param variables Reference to the vector<Variable> object that will store the parsed variables.
- * @param config Reference to the CompilerConfig object that will store the parsed data of registers and algorithm configurations.
-* @complexity O(L), where L is the total number of lines in the input file. String splitting and insertions take an amortized O(1) time per line.
+ * @brief Reads the input file and extracts variables and Configuration data.
+ * @param rangesFile The path to the TXT file containing the live ranges.
+ * @param registersFile The path to the TXT file containing register configuration.
+ * @param variables Reference to the vector<Variable> that will store the parsed variables.
+ * @param config Reference to the CompilerConfig object that will store configuration.
+ * @complexity O(L), where L is the total number of lines in the input files.
  */
 void readInputFiles(const string &rangesFile, const string &registersFile, vector<Variable> &variables, CompilerConfig &config);
 
+/**
+ * @brief Parses a single line representing a variable's live range.
+ * * Extracts the variable name and builds the corresponding LiveRange object
+ * by reading the comma-separated sequence of execution steps.
+ * * @param line The string line read from the file.
+ * @param varName Reference to a string where the parsed variable name will be stored.
+ * @param liveRange Reference to the LiveRange object to be populated.
+ * @return True if the parsing was successful and valid, false otherwise.
+ */
 bool parseLiveRangeLine(const string &line, string &varName, LiveRange &liveRange);
+
 #endif // DA2026_PRJ2_T07_G01_PARSER_H

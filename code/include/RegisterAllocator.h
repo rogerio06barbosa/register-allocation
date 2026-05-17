@@ -48,16 +48,52 @@ class RegisterAllocator {
     CompilerConfig config;
     InterferenceGraph ig;
 
+    /**
+     * @brief Finds the best candidate web to split.
+     * * Iterates through the active webs to find the one with the highest interference
+     * degree that spans more than one instruction line.
+     * * @param active The current vector of active webs.
+     * @return The index of the best web to split, or -1 if no candidate is found.
+     */
+    int findWebToSplit(const vector<Web>& active);
+
+    /**
+     * @brief Splits a given web into two separate sequential webs.
+     * * Divides the live range of the original web roughly in half, creating two new
+     * independent webs to reduce overall interference.
+     * * @param original The original Web to be split.
+     * @param lo Reference to store the first half of the split Web.
+     * @param hi Reference to store the second half of the split Web.
+     * @param nextId Reference to an ID counter to assign a unique ID to the new Web.
+     */
+    void splitWeb(const Web& original, Web& lo, Web& hi, int& nextId);
+
+    /**
+     * @brief Handles allocation failures gracefully.
+     * * Outputs a warning message and resets register assignments to -1, ensuring
+     * the system remains stable even if a coloring cannot be found.
+     * * @param message The warning message to display.
+     */
+    void handleAllocationFailure(const string &message);
+
 public:
+    /**
+     * @brief Default constructor for RegisterAllocator.
+     */
     RegisterAllocator();
 
+    /**
+     * @brief Loads variable data and configuration settings into the allocator.
+     * * @param vars The vector of parsed variables and their live ranges.
+     * @param cfg The configuration settings (registers, algorithm type, k value).
+     */
     void loadData(const vector<Variable>& vars, const CompilerConfig& cfg);
 
     /**
-    * TASK: Build Webs
-    * Logic: For each variable, its live ranges are already "fused" by the parser.
-    * Each fused LiveRange represents one "Web" (a candidate for a register).
-    */
+     * @brief Constructs webs based on the provided variable live ranges.
+     * * Combines connected/overlapping live ranges of the same variable into
+     * cohesive Webs, assigning unique IDs for graph construction.
+     */
     void buildWebs();
 
     /**
@@ -100,9 +136,19 @@ public:
     */
     void runFreeRegisterAllocation();
 
+    /**
+     * @brief Writes the final allocation results to a specified text file.
+     * * Formats the output according to the project specifications, listing webs,
+     * their instruction ranges, and the final register mapping.
+     * * @param outputFile The file path where the results will be saved.
+     */
     void writeOutput(const string& outputFile);
 
+    /**
+     * @brief Retrieves the constructed interference graph.
+     * @return A constant reference to the underlying InterferenceGraph.
+     */
     const InterferenceGraph& getInterferenceGraph() const;
 };
 
-#endif //DA2026_PRJ2_T07_G01_REGISTERALLOCATION_H
+#endif //DA2026_PRJ2_T07_G01_REGISTERALLOCATOR_H

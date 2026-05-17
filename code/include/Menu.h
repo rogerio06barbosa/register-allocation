@@ -37,24 +37,30 @@ class Menu {
     std::string outputFile;
     bool dataLoaded = false;
 
-    /** @brief Prints a formatted section separator. */
+    /** * @brief Prints a formatted section separator.
+     * @param c The character to use for the separator.
+     * @param width The number of characters to print.
+     */
     void printSeparator(char c = '-', int width = 60);
 
     /** @brief Prints the tool banner. */
     void printBanner();
 
-    /** @brief Prints the variable list with their live ranges in a human-readable form and the Allocation Configuration. */
+    /** @brief Prints the variable list with their live ranges and the current Allocation Configuration. */
     void displayData();
 
-    /** @brief Prompts user for an input file path, loads and parses it. */
+    /** @brief Prompts user for an input file paths, loads and parses them. */
     void loadData();
 
     /** @brief Prompts user for an output file path and stores it globally. */
     void setOutputFile();
 
-    /** @brief Checks that data has been loaded before running an algorithm. */
+    /** * @brief Checks that data has been loaded before running an algorithm.
+     * @return True if data is successfully loaded, false otherwise.
+     */
     bool requireData();
 
+    /** @brief Prints the main interactive menu options. */
     void printMainMenu();
 
 public:
@@ -70,6 +76,12 @@ public:
      * @return 0 on success, 1 on error.
      */
     int runBatchMode(int argc, char* argv[]);
+
+    /**
+     * @brief Runs the tool in interactive interface mode.
+     * * Displays a menu-driven terminal interface allowing the user to load files,
+     * view data, select algorithms, and specify output paths dynamically.
+     */
     void runInterfaceMode();
 };
 

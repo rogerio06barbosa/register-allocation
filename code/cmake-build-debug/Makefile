@@ -128,30 +128,6 @@ Program/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\Program.dir\build.make CMakeFiles/Program.dir/build
 .PHONY : Program/fast
 
-source/BasicBlock.obj: source/BasicBlock.cpp.obj
-.PHONY : source/BasicBlock.obj
-
-# target to build an object file
-source/BasicBlock.cpp.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\Program.dir\build.make CMakeFiles/Program.dir/source/BasicBlock.cpp.obj
-.PHONY : source/BasicBlock.cpp.obj
-
-source/BasicBlock.i: source/BasicBlock.cpp.i
-.PHONY : source/BasicBlock.i
-
-# target to preprocess a source file
-source/BasicBlock.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\Program.dir\build.make CMakeFiles/Program.dir/source/BasicBlock.cpp.i
-.PHONY : source/BasicBlock.cpp.i
-
-source/BasicBlock.s: source/BasicBlock.cpp.s
-.PHONY : source/BasicBlock.s
-
-# target to generate assembly for a file
-source/BasicBlock.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\Program.dir\build.make CMakeFiles/Program.dir/source/BasicBlock.cpp.s
-.PHONY : source/BasicBlock.cpp.s
-
 source/InterferenceGraph.obj: source/InterferenceGraph.cpp.obj
 .PHONY : source/InterferenceGraph.obj
 
@@ -305,9 +281,6 @@ help:
 	@echo ... edit_cache
 	@echo ... rebuild_cache
 	@echo ... Program
-	@echo ... source/BasicBlock.obj
-	@echo ... source/BasicBlock.i
-	@echo ... source/BasicBlock.s
 	@echo ... source/InterferenceGraph.obj
 	@echo ... source/InterferenceGraph.i
 	@echo ... source/InterferenceGraph.s
