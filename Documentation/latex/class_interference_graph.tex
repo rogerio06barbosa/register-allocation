@@ -1,0 +1,135 @@
+\doxysection{Interference\+Graph Class Reference}
+\hypertarget{class_interference_graph}{}\label{class_interference_graph}\index{InterferenceGraph@{InterferenceGraph}}
+
+
+Models the interference between variable webs as an undirected graph.  
+
+
+
+
+{\ttfamily \+\#include $<$Interference\+Graph.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{class_interference_graph_a07550b1aeda5f10c8fbaca981c51e4ea}\label{class_interference_graph_a07550b1aeda5f10c8fbaca981c51e4ea} 
+{\bfseries Interference\+Graph} ()
+\begin{DoxyCompactList}\small\item\em Default constructor for \doxylink{class_interference_graph}{Interference\+Graph}. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{class_interference_graph_aa300563b01fceb7f08713eef8d55a29a}{Interference\+Graph}} (const vector$<$ \doxymbox{\hyperlink{struct_web}{Web}} $>$ \&input\+Webs)
+\begin{DoxyCompactList}\small\item\em Constructs an \doxylink{class_interference_graph}{Interference\+Graph} with a specific set of webs. \end{DoxyCompactList}\item 
+bool \doxymbox{\hyperlink{class_interference_graph_afad10eff3ac846cac201c6c351b15fed}{check\+Webs\+Interfere}} (const \doxymbox{\hyperlink{struct_web}{Web}} \&a, const \doxymbox{\hyperlink{struct_web}{Web}} \&b)
+\begin{DoxyCompactList}\small\item\em Checks if two distinct webs interfere (i.\+e., their live ranges overlap). \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{class_interference_graph_ac88122ba53deeb23b182ed5f11e9c2c4}{build}} ()
+\begin{DoxyCompactList}\small\item\em Builds the interference graph. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{class_interference_graph_a6ce7c2145f9c090a0a80ae5fc9eb1545}{create\+Results}} ()
+\begin{DoxyCompactList}\small\item\em Maps the colors assigned by the graph coloring algorithm back to the webs. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{class_graph}{Graph}}$<$ \doxymbox{\hyperlink{struct_web}{Web}} $>$ \& \doxymbox{\hyperlink{class_interference_graph_abf85b56075c3cb68a02775807545c3f6}{get\+Graph}} ()
+\begin{DoxyCompactList}\small\item\em Retrieves the underlying graph object. \end{DoxyCompactList}\item 
+vector$<$ \doxymbox{\hyperlink{struct_web}{Web}} $>$ \& \doxymbox{\hyperlink{class_interference_graph_a533af2b454f9a0a653ba893b4a55586e}{get\+Webs}} ()
+\begin{DoxyCompactList}\small\item\em Retrieves the vector of webs currently tracked by the interference graph. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Models the interference between variable webs as an undirected graph. 
+
+\label{doc-constructors}
+\Hypertarget{class_interference_graph_doc-constructors}
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_interference_graph_aa300563b01fceb7f08713eef8d55a29a}\index{InterferenceGraph@{InterferenceGraph}!InterferenceGraph@{InterferenceGraph}}
+\index{InterferenceGraph@{InterferenceGraph}!InterferenceGraph@{InterferenceGraph}}
+\doxysubsubsection{\texorpdfstring{InterferenceGraph()}{InterferenceGraph()}}
+{\footnotesize\ttfamily \label{class_interference_graph_aa300563b01fceb7f08713eef8d55a29a} 
+Interference\+Graph::\+\+Interference\+Graph (\begin{DoxyParamCaption}\item[{const vector$<$ \doxymbox{\hyperlink{struct_web}{Web}} $>$ \&}]{input\+Webs}{}\end{DoxyParamCaption})}
+
+
+
+Constructs an \doxylink{class_interference_graph}{Interference\+Graph} with a specific set of webs. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em input\+Webs} & A vector of webs to initialize the graph. \\
+\hline
+\end{DoxyParams}
+
+
+\label{doc-func-members}
+\Hypertarget{class_interference_graph_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_interference_graph_ac88122ba53deeb23b182ed5f11e9c2c4}\index{InterferenceGraph@{InterferenceGraph}!build@{build}}
+\index{build@{build}!InterferenceGraph@{InterferenceGraph}}
+\doxysubsubsection{\texorpdfstring{build()}{build()}}
+{\footnotesize\ttfamily \label{class_interference_graph_ac88122ba53deeb23b182ed5f11e9c2c4} 
+void Interference\+Graph::\+build (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Builds the interference graph. 
+
+
+\begin{DoxyItemize}
+\item Adds all webs as vertices to the graph and creates undirected edges between any pair of webs that interfere. 
+\end{DoxyItemize}\Hypertarget{class_interference_graph_afad10eff3ac846cac201c6c351b15fed}\index{InterferenceGraph@{InterferenceGraph}!checkWebsInterfere@{checkWebsInterfere}}
+\index{checkWebsInterfere@{checkWebsInterfere}!InterferenceGraph@{InterferenceGraph}}
+\doxysubsubsection{\texorpdfstring{checkWebsInterfere()}{checkWebsInterfere()}}
+{\footnotesize\ttfamily \label{class_interference_graph_afad10eff3ac846cac201c6c351b15fed} 
+bool Interference\+Graph::\+check\+Webs\+Interfere (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{struct_web}{Web}} \&}]{a}{, }\item[{const \doxymbox{\hyperlink{struct_web}{Web}} \&}]{b}{}\end{DoxyParamCaption})}
+
+
+
+Checks if two distinct webs interfere (i.\+e., their live ranges overlap). 
+
+
+\begin{DoxyParams}{Parameters}
+{\em a} & The first \doxylink{struct_web}{Web} to compare. \\
+\hline
+{\em b} & The second \doxylink{struct_web}{Web} to compare. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the webs overlap and interfere, False otherwise. 
+\end{DoxyReturn}
+\Hypertarget{class_interference_graph_a6ce7c2145f9c090a0a80ae5fc9eb1545}\index{InterferenceGraph@{InterferenceGraph}!createResults@{createResults}}
+\index{createResults@{createResults}!InterferenceGraph@{InterferenceGraph}}
+\doxysubsubsection{\texorpdfstring{createResults()}{createResults()}}
+{\footnotesize\ttfamily \label{class_interference_graph_a6ce7c2145f9c090a0a80ae5fc9eb1545} 
+void Interference\+Graph::\+create\+Results (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Maps the colors assigned by the graph coloring algorithm back to the webs. 
+
+
+\begin{DoxyItemize}
+\item Updates the assigned\+Register field of each \doxylink{struct_web}{Web} structure based on the color of its corresponding vertex in the graph. 
+\end{DoxyItemize}\Hypertarget{class_interference_graph_abf85b56075c3cb68a02775807545c3f6}\index{InterferenceGraph@{InterferenceGraph}!getGraph@{getGraph}}
+\index{getGraph@{getGraph}!InterferenceGraph@{InterferenceGraph}}
+\doxysubsubsection{\texorpdfstring{getGraph()}{getGraph()}}
+{\footnotesize\ttfamily \label{class_interference_graph_abf85b56075c3cb68a02775807545c3f6} 
+\doxymbox{\hyperlink{class_graph}{Graph}}$<$ \doxymbox{\hyperlink{struct_web}{Web}} $>$ \& Interference\+Graph::\+get\+Graph (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Retrieves the underlying graph object. 
+
+\begin{DoxyReturn}{Returns}
+A reference to the \doxylink{class_graph}{Graph} structure containing the webs. 
+\end{DoxyReturn}
+\Hypertarget{class_interference_graph_a533af2b454f9a0a653ba893b4a55586e}\index{InterferenceGraph@{InterferenceGraph}!getWebs@{getWebs}}
+\index{getWebs@{getWebs}!InterferenceGraph@{InterferenceGraph}}
+\doxysubsubsection{\texorpdfstring{getWebs()}{getWebs()}}
+{\footnotesize\ttfamily \label{class_interference_graph_a533af2b454f9a0a653ba893b4a55586e} 
+vector$<$ \doxymbox{\hyperlink{struct_web}{Web}} $>$ \& Interference\+Graph::\+get\+Webs (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Retrieves the vector of webs currently tracked by the interference graph. 
+
+\begin{DoxyReturn}{Returns}
+A reference to the vector of \doxylink{struct_web}{Web} structures. 
+\end{DoxyReturn}
+
+
+The documentation for this class was generated from the following files:\+\begin{DoxyCompactItemize}
+\item 
+code/\+include/\+Interference\+Graph.\+h\item 
+code/\+source/\+\doxymbox{\hyperlink{_interference_graph_8cpp}{Interference\+Graph.\+cpp}}\end{DoxyCompactItemize}

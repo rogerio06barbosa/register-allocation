@@ -1,0 +1,84 @@
+\doxysection{Register\+Allocator.\+h}
+\hypertarget{_register_allocator_8h_source}{}\label{_register_allocator_8h_source}\index{code/include/RegisterAllocator.h@{code/include/RegisterAllocator.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//}}
+\DoxyCodeLine{00002\ \textcolor{comment}{//\ Created\ by\ roger\ on\ 13/05/2026.}}
+\DoxyCodeLine{00003\ \textcolor{comment}{//}}
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#ifndef\ DA2026\_PRJ2\_T07\_G01\_REGISTERALLOCATOR\_H}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#define\ DA2026\_PRJ2\_T07\_G01\_REGISTERALLOCATOR\_H}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ "{}data\_structures/Graph.h"{}}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ "{}InterferenceGraph.h"{}}}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#include\ <set>}}
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00015\ \textcolor{keyword}{using\ namespace\ }std;}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00020\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{struct_compiler_config}{CompilerConfig}}\ \{}
+\DoxyCodeLine{00021\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{struct_compiler_config_a5a3828fec87b4e883856b785ac9b7dc4}{numRegisters}};\ \ \ \ \ }
+\DoxyCodeLine{00022\ \ \ \ \ \textcolor{keywordtype}{string}\ \doxymbox{\hyperlink{struct_compiler_config_abc86dcebfdf9043fb52e68058e0a753c}{algorithm}};\ \ \ \ \ }
+\DoxyCodeLine{00023\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{struct_compiler_config_a3e9acb46a0ccbae4931953cfda47eb61}{algorithmParam}};\ \ \ }
+\DoxyCodeLine{00024\ \};}
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00030\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{struct_live_range}{LiveRange}}\ \{}
+\DoxyCodeLine{00031\ \ \ \ \ set<int>\ \doxymbox{\hyperlink{struct_live_range_a842e77493c7c1b768be557d596e0a327}{lines}};\ \ \ \ \ \ \ }
+\DoxyCodeLine{00032\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{struct_live_range_aa2460dcc28cd859edea74fdfa74a3bba}{beginLive}}\ =\ -\/1;\ \ \ }
+\DoxyCodeLine{00033\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{struct_live_range_a63433a8ece4bc31a3a854c7584fd0f79}{endLive}}\ =\ -\/1;\ \ \ \ \ }
+\DoxyCodeLine{00034\ \};}
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00039\ \textcolor{keyword}{struct\ }\doxymbox{\hyperlink{struct_variable}{Variable}}\ \{}
+\DoxyCodeLine{00040\ \ \ \ \ \textcolor{keywordtype}{string}\ \doxymbox{\hyperlink{struct_variable_a20d3268aae34f6b98d7dbdecb65b17ed}{name}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00041\ \ \ \ \ vector<LiveRange>\ \doxymbox{\hyperlink{struct_variable_a7703af7cf20f903bab633e1dd874645c}{liveRanges}};\ \ }
+\DoxyCodeLine{00042\ \};}
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00047\ \textcolor{keyword}{struct\ }Web\ \{}
+\DoxyCodeLine{00048\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{struct_web_af59e2bcb1907d91a75a5d2598e0eb1b6}{id}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00049\ \ \ \ \ \doxymbox{\hyperlink{struct_variable}{Variable}}\ \doxymbox{\hyperlink{struct_web_a0605ff14c9a3371bc5791c105bf459a3}{var}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00050\ \ \ \ \ \doxymbox{\hyperlink{struct_live_range}{LiveRange}}\ \doxymbox{\hyperlink{struct_web_ab4f409e565a06d889ceae2517543826b}{lr}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00051\ \ \ \ \ \textcolor{keywordtype}{int}\ \doxymbox{\hyperlink{struct_web_a2acb6cdba4709c8389b608dfd0b3ba1a}{assignedRegister}}\ =\ -\/1;\ \ \ \ \ }
+\DoxyCodeLine{00052\ }
+\DoxyCodeLine{00053\ \ \ \ \ Web()\ :\ \doxymbox{\hyperlink{struct_web_af59e2bcb1907d91a75a5d2598e0eb1b6}{id}}(-\/1)\ \{\}}
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00055\ \ \ \ \ \textcolor{keywordtype}{bool}\ operator<(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{struct_web}{Web}}\&\ other)\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ this-\/>\textcolor{keywordtype}{id}\ <\ other.\doxymbox{\hyperlink{struct_web_af59e2bcb1907d91a75a5d2598e0eb1b6}{id}};\ \}}
+\DoxyCodeLine{00056\ \ \ \ \ \textcolor{keywordtype}{bool}\ operator==(\textcolor{keyword}{const}\ Web\&\ other)\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ this-\/>\textcolor{keywordtype}{id}\ ==\ other.\doxymbox{\hyperlink{struct_web_af59e2bcb1907d91a75a5d2598e0eb1b6}{id}};\ \}}
+\DoxyCodeLine{00057\ \};}
+\DoxyCodeLine{00058\ }
+\DoxyCodeLine{00062\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{class_register_allocator_a474ea9f6f942d099511538bb19ae1cda}{RegisterAllocator}}\ \{}
+\DoxyCodeLine{00063\ \ \ \ \ vector<Variable>\ variables;}
+\DoxyCodeLine{00064\ \ \ \ \ \doxymbox{\hyperlink{struct_compiler_config}{CompilerConfig}}\ config;}
+\DoxyCodeLine{00065\ \ \ \ \ \doxymbox{\hyperlink{class_interference_graph}{InterferenceGraph}}\ ig;}
+\DoxyCodeLine{00066\ }
+\DoxyCodeLine{00074\ \ \ \ \ \textcolor{keywordtype}{int}\ findWebToSplit(\textcolor{keyword}{const}\ vector<Web>\&\ active);}
+\DoxyCodeLine{00075\ }
+\DoxyCodeLine{00085\ \ \ \ \ \textcolor{keywordtype}{void}\ splitWeb(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{struct_web}{Web}}\&\ original,\ \doxymbox{\hyperlink{struct_web}{Web}}\&\ lo,\ \doxymbox{\hyperlink{struct_web}{Web}}\&\ hi,\ \textcolor{keywordtype}{int}\&\ nextId);}
+\DoxyCodeLine{00086\ }
+\DoxyCodeLine{00093\ \ \ \ \ \textcolor{keywordtype}{void}\ handleAllocationFailure(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\ \&message);}
+\DoxyCodeLine{00094\ }
+\DoxyCodeLine{00095\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00099\ \ \ \ \ \doxymbox{\hyperlink{class_register_allocator_a474ea9f6f942d099511538bb19ae1cda}{RegisterAllocator}}();}
+\DoxyCodeLine{00100\ }
+\DoxyCodeLine{00106\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_register_allocator_a1fa94b01cade9840e18c3ab27e275a42}{loadData}}(\textcolor{keyword}{const}\ vector<Variable>\&\ vars,\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{struct_compiler_config}{CompilerConfig}}\&\ cfg);}
+\DoxyCodeLine{00107\ }
+\DoxyCodeLine{00113\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_register_allocator_ab385cea8aa6572e9bd99600ea26d1e30}{buildWebs}}();}
+\DoxyCodeLine{00114\ }
+\DoxyCodeLine{00125\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_register_allocator_adb97d51375182c72aff01510f065ea71}{runBasicRegisterAllocation}}();}
+\DoxyCodeLine{00126\ }
+\DoxyCodeLine{00135\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_register_allocator_a14a3a53cf3055b8e1215e769b55207bd}{runSpillingRegisterAllocation}}();}
+\DoxyCodeLine{00136\ }
+\DoxyCodeLine{00145\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_register_allocator_a69a8ce4f4ade9000b63ecf9a2ddeaa02}{runSplittingRegisterAllocation}}();}
+\DoxyCodeLine{00146\ }
+\DoxyCodeLine{00153\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_register_allocator_abf4e658589a4e831d15deba6fed99467}{runFreeRegisterAllocation}}();}
+\DoxyCodeLine{00154\ }
+\DoxyCodeLine{00161\ \ \ \ \ \textcolor{keywordtype}{void}\ \doxymbox{\hyperlink{class_register_allocator_aa3978fa8744114e438094dd7da0f3645}{writeOutput}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ outputFile);}
+\DoxyCodeLine{00162\ }
+\DoxyCodeLine{00167\ \ \ \ \ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_interference_graph}{InterferenceGraph}}\&\ \doxymbox{\hyperlink{class_register_allocator_a50151de1cfc957e3db5e9b91fc797f65}{getInterferenceGraph}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00168\ \};}
+\DoxyCodeLine{00169\ }
+\DoxyCodeLine{00170\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//DA2026\_PRJ2\_T07\_G01\_REGISTERALLOCATOR\_H}}
+
+\end{DoxyCode}

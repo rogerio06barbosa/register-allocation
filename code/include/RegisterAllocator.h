@@ -14,28 +14,41 @@
 
 using namespace std;
 
+/**
+ * @brief Holds the compiler configuration for register allocation.
+ */
 struct CompilerConfig {
-    int numRegisters;
-    string algorithm;
-    int algorithmParam;
+    int numRegisters;     ///< Number of available hardware registers.
+    string algorithm;     ///< Algorithm to use ("basic", "spilling", "splitting", "free").
+    int algorithmParam;   ///< Parameter K used by spilling/splitting algorithms.
 };
 
+
+/**
+ * @brief Represents the live range of a variable across a set of instruction lines.
+ */
 struct LiveRange {
-    set<int> lines;
-    int beginLive = -1;
-    int endLive = -1;
+    set<int> lines;       ///< Set of instruction line numbers where the variable is live.
+    int beginLive = -1;   ///< First instruction line where the variable is live.
+    int endLive = -1;     ///< Last instruction line where the variable is live.
 };
 
+/**
+ * @brief Represents a source-level variable and all its associated live ranges.
+ */
 struct Variable {
-    string name;
-    vector<LiveRange> liveRanges;
+    string name;                    ///< Name of the variable as it appears in the source.
+    vector<LiveRange> liveRanges;  ///< List of disjoint live ranges for this variable.
 };
 
+/**
+ * @brief Represents a web — a variable paired with one of its live ranges, used as a graph node.
+ */
 struct Web {
-    int id;
-    Variable var;
-    LiveRange lr;
-    int assignedRegister = -1;
+    int id;                        ///< Unique identifier for this web.
+    Variable var;                  ///< The variable this web belongs to.
+    LiveRange lr;                  ///< The specific live range that defines this web.
+    int assignedRegister = -1;     ///< Register assigned after coloring (-1 = unassigned, -2 = spilled).
 
     Web() : id(-1) {}
 
@@ -43,6 +56,9 @@ struct Web {
     bool operator==(const Web& other) const { return this->id == other.id; }
 };
 
+/**
+ * @brief Orchestrates the full register allocation pipeline using graph coloring.
+ */
 class RegisterAllocator {
     vector<Variable> variables;
     CompilerConfig config;

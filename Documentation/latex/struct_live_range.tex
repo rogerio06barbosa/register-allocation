@@ -1,0 +1,31 @@
+\doxysection{Live\+Range Struct Reference}
+\hypertarget{struct_live_range}{}\label{struct_live_range}\index{LiveRange@{LiveRange}}
+
+
+Represents the live range of a variable across a set of instruction lines.  
+
+
+
+
+{\ttfamily \+\#include $<$Register\+Allocator.\+h$>$}
+
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{struct_live_range_a842e77493c7c1b768be557d596e0a327}\label{struct_live_range_a842e77493c7c1b768be557d596e0a327} 
+set$<$ int $>$ {\bfseries lines}
+\begin{DoxyCompactList}\small\item\em Set of instruction line numbers where the variable is live. \end{DoxyCompactList}\item 
+\Hypertarget{struct_live_range_aa2460dcc28cd859edea74fdfa74a3bba}\label{struct_live_range_aa2460dcc28cd859edea74fdfa74a3bba} 
+int {\bfseries begin\+Live} = -\/1
+\begin{DoxyCompactList}\small\item\em First instruction line where the variable is live. \end{DoxyCompactList}\item 
+\Hypertarget{struct_live_range_a63433a8ece4bc31a3a854c7584fd0f79}\label{struct_live_range_a63433a8ece4bc31a3a854c7584fd0f79} 
+int {\bfseries end\+Live} = -\/1
+\begin{DoxyCompactList}\small\item\em Last instruction line where the variable is live. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Represents the live range of a variable across a set of instruction lines. 
+
+The documentation for this struct was generated from the following file:\+\begin{DoxyCompactItemize}
+\item 
+code/\+include/\+Register\+Allocator.\+h\end{DoxyCompactItemize}

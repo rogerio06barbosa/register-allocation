@@ -1,0 +1,43 @@
+\doxysection{Web Struct Reference}
+\hypertarget{struct_web}{}\label{struct_web}\index{Web@{Web}}
+
+
+Represents a web — a variable paired with one of its live ranges, used as a graph node.  
+
+
+
+
+{\ttfamily \+\#include $<$Register\+Allocator.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{struct_web_a6d6fb56699e61bc8b6f232b0a9b9082f}\label{struct_web_a6d6fb56699e61bc8b6f232b0a9b9082f} 
+bool {\bfseries operator$<$} (const \doxymbox{\hyperlink{struct_web}{Web}} \&other) const
+\item 
+\Hypertarget{struct_web_a16da476f833dbef76518e40b369ae39e}\label{struct_web_a16da476f833dbef76518e40b369ae39e} 
+bool {\bfseries operator==} (const \doxymbox{\hyperlink{struct_web}{Web}} \&other) const
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{struct_web_af59e2bcb1907d91a75a5d2598e0eb1b6}\label{struct_web_af59e2bcb1907d91a75a5d2598e0eb1b6} 
+int {\bfseries id}
+\begin{DoxyCompactList}\small\item\em Unique identifier for this web. \end{DoxyCompactList}\item 
+\Hypertarget{struct_web_a0605ff14c9a3371bc5791c105bf459a3}\label{struct_web_a0605ff14c9a3371bc5791c105bf459a3} 
+\doxymbox{\hyperlink{struct_variable}{Variable}} {\bfseries var}
+\begin{DoxyCompactList}\small\item\em The variable this web belongs to. \end{DoxyCompactList}\item 
+\Hypertarget{struct_web_ab4f409e565a06d889ceae2517543826b}\label{struct_web_ab4f409e565a06d889ceae2517543826b} 
+\doxymbox{\hyperlink{struct_live_range}{Live\+Range}} {\bfseries lr}
+\begin{DoxyCompactList}\small\item\em The specific live range that defines this web. \end{DoxyCompactList}\item 
+\Hypertarget{struct_web_a2acb6cdba4709c8389b608dfd0b3ba1a}\label{struct_web_a2acb6cdba4709c8389b608dfd0b3ba1a} 
+int {\bfseries assigned\+Register} = -\/1
+\begin{DoxyCompactList}\small\item\em Register assigned after coloring (-\/1 = unassigned, -\/2 = spilled). \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Represents a web — a variable paired with one of its live ranges, used as a graph node. 
+
+The documentation for this struct was generated from the following file:\+\begin{DoxyCompactItemize}
+\item 
+code/\+include/\+Register\+Allocator.\+h\end{DoxyCompactItemize}

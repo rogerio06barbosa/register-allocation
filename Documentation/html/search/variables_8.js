@@ -1,0 +1,4 @@
+var searchData=
+[
+  ['matchdomain_0',['matchDomain',['../class_edge.html#a3eb1da015aca0596f2405955f37f93e4',1,'Edge']]]
+];

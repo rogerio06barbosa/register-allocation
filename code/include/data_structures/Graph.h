@@ -144,25 +144,23 @@ public:
     void removeOutgoingEdges();
 
     // CHANGES FOR PROJ2
-    /**
-     * @brief Gets the color value of the current vertex.
-     */
+    /** @brief Gets the color assigned to this vertex by the coloring algorithm.
+ *  @return The color index, -1 if uncolored, or -2 if spilled. */
     int getColor();
 
-    /**
-     * @brief Sets the color for the current vertex.
-     */
+
+    /** @brief Sets the color for this vertex.
+     *  @param color The color index to assign. */
     void setColor(int color);
 
     // CHANGES FOR PROJ2
-    /**
-     * @brief Checks if vertex is removed.
-     */
+
+    /** @brief Checks whether this vertex has been removed from the graph during coloring.
+     *  @return True if removed, false otherwise. */
     bool isRemoved();
 
-    /**
-     * @brief Removes the vertex.
-     */
+    /** @brief Marks this vertex as removed or restores it.
+     *  @param removed True to mark as removed, false to restore. */
     void setRemoved(bool removed);
 
 protected:
@@ -176,8 +174,8 @@ protected:
     double dist = 0;                     ///< Distance, used by shortest path algorithms.
     Edge<T> *path = nullptr;            ///< Path edge used for path reconstruction.
     // CHANGES FOR PROJ2
-    int color = -1;     // Initialize with M
-    bool removed = false;
+    int color = -1;     ///< Color assigned by the graph coloring algorithm (-1 = uncolored, -2 = spilled).
+    bool removed = false; ///< Whether this vertex has been removed from the graph during coloring.
 
     std::vector<Edge<T> *> incoming;    ///< List of incoming edges.
 

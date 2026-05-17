@@ -1,0 +1,67 @@
+\doxysection{Menu Class Reference}
+\hypertarget{class_menu}{}\label{class_menu}\index{Menu@{Menu}}
+
+
+Provides the interactive and batch-\/mode interface for the register allocation tool.  
+
+
+
+
+{\ttfamily \+\#include $<$Menu.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+int \doxymbox{\hyperlink{class_menu_a178b029828e6995dda6819b5a4329013}{run\+Batch\+Mode}} (int argc, char \texorpdfstring{$\ast$}{*}argv\+[$\,$]\+)
+\begin{DoxyCompactList}\small\item\em Runs the tool in batch mode. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{class_menu_a4839b46f3ebf03188349d2fedd1f4b9a}{run\+Interface\+Mode}} ()
+\begin{DoxyCompactList}\small\item\em Runs the tool in interactive interface mode. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Provides the interactive and batch-\/mode interface for the register allocation tool. 
+
+\label{doc-func-members}
+\Hypertarget{class_menu_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_menu_a178b029828e6995dda6819b5a4329013}\index{Menu@{Menu}!runBatchMode@{runBatchMode}}
+\index{runBatchMode@{runBatchMode}!Menu@{Menu}}
+\doxysubsubsection{\texorpdfstring{runBatchMode()}{runBatchMode()}}
+{\footnotesize\ttfamily \label{class_menu_a178b029828e6995dda6819b5a4329013} 
+int Menu::\+run\+Batch\+Mode (\begin{DoxyParamCaption}\item[{int}]{argc}{, }\item[{char \texorpdfstring{$\ast$}{*}}]{argv}{\+[$\,$]\+}\end{DoxyParamCaption})}
+
+
+
+Runs the tool in batch mode. 
+
+Expected argument order:\+ -\/b ranges.\+txt registers.\+txt allocation.\+txt The ranges.\+txt file is expected to contain both live ranges AND the configuration block (registers + algorithm), as described in the project specification.
+
+
+\begin{DoxyParams}{Parameters}
+{\em argc} & Argument count from main. \\
+\hline
+{\em argv} & Argument values from main. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 on success, 1 on error. 
+\end{DoxyReturn}
+\Hypertarget{class_menu_a4839b46f3ebf03188349d2fedd1f4b9a}\index{Menu@{Menu}!runInterfaceMode@{runInterfaceMode}}
+\index{runInterfaceMode@{runInterfaceMode}!Menu@{Menu}}
+\doxysubsubsection{\texorpdfstring{runInterfaceMode()}{runInterfaceMode()}}
+{\footnotesize\ttfamily \label{class_menu_a4839b46f3ebf03188349d2fedd1f4b9a} 
+void Menu::\+run\+Interface\+Mode (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Runs the tool in interactive interface mode. 
+
+
+\begin{DoxyItemize}
+\item Displays a menu-\/driven terminal interface allowing the user to load files, view data, select algorithms, and specify output paths dynamically. 
+\end{DoxyItemize}
+
+The documentation for this class was generated from the following files:\+\begin{DoxyCompactItemize}
+\item 
+code/\+include/\+\doxymbox{\hyperlink{_menu_8h}{Menu.\+h}}\item 
+code/\+source/\+Menu.\+cpp\end{DoxyCompactItemize}
