@@ -17,6 +17,13 @@
 template <class T>
 int getActualActiveDegree(Vertex<T>* v);
 
+/**
+ * @brief Finds the lowest available color for a vertex that does not conflict with its neighbors.
+ * @tparam T Type of the vertex information.
+ * @param node Pointer to the vertex to assign a color to.
+ * @param maxRegisters The maximum number of available colors (registers).
+ * @return The lowest available color index, or -1 if none is available.
+ */
 template <class T>
 int findAvailableColor(Vertex<T>* node, int maxRegisters);
 

@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['vertex_0',['Vertex',['../class_vertex.html#afcbdd4d4198b672356559cb8fa088408',1,'Vertex']]]
+  ['updateassignedregisters_0',['updateAssignedRegisters',['../class_interference_graph.html#a63e80a653134e26bf61231caa2d2e84d',1,'InterferenceGraph']]]
 ];

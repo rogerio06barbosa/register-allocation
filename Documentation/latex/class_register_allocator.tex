@@ -107,7 +107,7 @@ void Register\+Allocator::\+run\+Free\+Register\+Allocation (\begin{DoxyParamCap
 
 Runs a custom register allocation strategy. 
 
-Free to use any approach as long as interfering webs are never assigned the same register. \Hypertarget{class_register_allocator_a14a3a53cf3055b8e1215e769b55207bd}\index{RegisterAllocator@{RegisterAllocator}!runSpillingRegisterAllocation@{runSpillingRegisterAllocation}}
+Heurística de Custo:\+ Custo = (Tamanho do Live Range) /\+ (Grau do Nó + 1) Vamos avaliar quem é "{}mais barato"{} atirar para a memória:\+ o próprio best\+Node ou um dos seus vizinhos que já está a ocupar os registos! \Hypertarget{class_register_allocator_a14a3a53cf3055b8e1215e769b55207bd}\index{RegisterAllocator@{RegisterAllocator}!runSpillingRegisterAllocation@{runSpillingRegisterAllocation}}
 \index{runSpillingRegisterAllocation@{runSpillingRegisterAllocation}!RegisterAllocator@{RegisterAllocator}}
 \doxysubsubsection{\texorpdfstring{runSpillingRegisterAllocation()}{runSpillingRegisterAllocation()}}
 {\footnotesize\ttfamily \label{class_register_allocator_a14a3a53cf3055b8e1215e769b55207bd} 

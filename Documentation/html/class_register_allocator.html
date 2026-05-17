@@ -234,7 +234,7 @@ Public Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Runs a custom register allocation strategy. </p>
-<p>Free to use any approach as long as interfering webs are never assigned the same register. </p>
+<p>Heurística de Custo: Custo = (Tamanho do Live Range) / (Grau do Nó + 1) Vamos avaliar quem é "mais barato" atirar para a memória: o próprio bestNode ou um dos seus vizinhos que já está a ocupar os registos! </p>
 
 </div>
 </div>

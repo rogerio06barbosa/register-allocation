@@ -1,6 +1,8 @@
 var searchData=
 [
-  ['web_0',['Web',['../struct_web.html',1,'']]],
-  ['weight_1',['weight',['../class_edge.html#af188b57b604f0d65e2da48733bd76426',1,'Edge']]],
-  ['writeoutput_2',['writeOutput',['../class_register_allocator.html#aa3978fa8744114e438094dd7da0f3645',1,'RegisterAllocator']]]
+  ['var_0',['var',['../struct_web.html#a0605ff14c9a3371bc5791c105bf459a3',1,'Web']]],
+  ['variable_1',['Variable',['../struct_variable.html',1,'']]],
+  ['vertex_2',['Vertex',['../class_vertex.html',1,'Vertex&lt; T &gt;'],['../class_vertex.html#afcbdd4d4198b672356559cb8fa088408',1,'Vertex::Vertex()']]],
+  ['vertexset_3',['vertexSet',['../class_graph.html#a26b3a6b9c61f02f5b2cd38ad4c6a4953',1,'Graph']]],
+  ['visited_4',['visited',['../class_vertex.html#a187a2fe4ff50261cf3c15b8cda7dfc56',1,'Vertex']]]
 ];

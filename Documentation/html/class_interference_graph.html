@@ -108,8 +108,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:afad10eff3ac846cac201c6c351b15fed"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks if two distinct webs interfere (i.e., their live ranges overlap).  <br /></td></tr>
 <tr class="memitem:ac88122ba53deeb23b182ed5f11e9c2c4" id="r_ac88122ba53deeb23b182ed5f11e9c2c4"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ac88122ba53deeb23b182ed5f11e9c2c4">build</a> ()</td></tr>
 <tr class="memdesc:ac88122ba53deeb23b182ed5f11e9c2c4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Builds the interference graph.  <br /></td></tr>
-<tr class="memitem:a6ce7c2145f9c090a0a80ae5fc9eb1545" id="r_a6ce7c2145f9c090a0a80ae5fc9eb1545"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a6ce7c2145f9c090a0a80ae5fc9eb1545">createResults</a> ()</td></tr>
-<tr class="memdesc:a6ce7c2145f9c090a0a80ae5fc9eb1545"><td class="mdescLeft">&#160;</td><td class="mdescRight">Maps the colors assigned by the graph coloring algorithm back to the webs.  <br /></td></tr>
+<tr class="memitem:a63e80a653134e26bf61231caa2d2e84d" id="r_a63e80a653134e26bf61231caa2d2e84d"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a63e80a653134e26bf61231caa2d2e84d">updateAssignedRegisters</a> ()</td></tr>
+<tr class="memdesc:a63e80a653134e26bf61231caa2d2e84d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Maps the colors assigned by the graph coloring algorithm back to the webs.  <br /></td></tr>
 <tr class="memitem:abf85b56075c3cb68a02775807545c3f6" id="r_abf85b56075c3cb68a02775807545c3f6"><td class="memItemLeft"><a class="el" href="class_graph.html">Graph</a>&lt; <a class="el" href="struct_web.html">Web</a> &gt; &amp;&#160;</td><td class="memItemRight"><a class="el" href="#abf85b56075c3cb68a02775807545c3f6">getGraph</a> ()</td></tr>
 <tr class="memdesc:abf85b56075c3cb68a02775807545c3f6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retrieves the underlying graph object.  <br /></td></tr>
 <tr class="memitem:a533af2b454f9a0a653ba893b4a55586e" id="r_a533af2b454f9a0a653ba893b4a55586e"><td class="memItemLeft">vector&lt; <a class="el" href="struct_web.html">Web</a> &gt; &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a533af2b454f9a0a653ba893b4a55586e">getWebs</a> ()</td></tr>
@@ -197,28 +197,6 @@ Public Member Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="a6ce7c2145f9c090a0a80ae5fc9eb1545" name="a6ce7c2145f9c090a0a80ae5fc9eb1545"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6ce7c2145f9c090a0a80ae5fc9eb1545">&#9670;&#160;</a></span>createResults()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void InterferenceGraph::createResults </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Maps the colors assigned by the graph coloring algorithm back to the webs. </p>
-<ul>
-<li>Updates the assignedRegister field of each <a class="el" href="struct_web.html" title="Represents a web — a variable paired with one of its live ranges, used as a graph node.">Web</a> structure based on the color of its corresponding vertex in the graph. </li>
-</ul>
-
-</div>
-</div>
 <a id="abf85b56075c3cb68a02775807545c3f6" name="abf85b56075c3cb68a02775807545c3f6"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#abf85b56075c3cb68a02775807545c3f6">&#9670;&#160;</a></span>getGraph()</h2>
 
@@ -256,6 +234,28 @@ Public Member Functions</h2></td></tr>
 
 <p>Retrieves the vector of webs currently tracked by the interference graph. </p>
 <dl class="section return"><dt>Returns</dt><dd>A reference to the vector of <a class="el" href="struct_web.html" title="Represents a web — a variable paired with one of its live ranges, used as a graph node.">Web</a> structures. </dd></dl>
+
+</div>
+</div>
+<a id="a63e80a653134e26bf61231caa2d2e84d" name="a63e80a653134e26bf61231caa2d2e84d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a63e80a653134e26bf61231caa2d2e84d">&#9670;&#160;</a></span>updateAssignedRegisters()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void InterferenceGraph::updateAssignedRegisters </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Maps the colors assigned by the graph coloring algorithm back to the webs. </p>
+<ul>
+<li>Updates the assignedRegister field of each <a class="el" href="struct_web.html" title="Represents a web — a variable paired with one of its live ranges, used as a graph node.">Web</a> structure based on the color of its corresponding vertex in the graph. </li>
+</ul>
 
 </div>
 </div>

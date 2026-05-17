@@ -84,8 +84,17 @@ class RegisterAllocator {
      */
     void splitWeb(const Web& original, Web& lo, Web& hi, int& nextId);
 
+    /**
+    * @brief Selects the uncolored vertex with the highest saturation degree (DSatur heuristic).
+    * @return Pointer to the selected vertex, or nullptr if none is found.
+    */
     Vertex<Web>* selectMaxDSaturVertex();
 
+    /**
+    * @brief Applies the DSatur spilling heuristic to a given vertex.
+    * * Marks the vertex as spilled (-2) when no valid color can be assigned.
+    * @param node Pointer to the vertex to evaluate for spilling.
+    */
     void applyDSaturSpillingHeuristic(Vertex<Web>* node);
 
     /**

@@ -21,7 +21,7 @@ bool \doxymbox{\hyperlink{class_interference_graph_afad10eff3ac846cac201c6c351b1
 \begin{DoxyCompactList}\small\item\em Checks if two distinct webs interfere (i.\+e., their live ranges overlap). \end{DoxyCompactList}\item 
 void \doxymbox{\hyperlink{class_interference_graph_ac88122ba53deeb23b182ed5f11e9c2c4}{build}} ()
 \begin{DoxyCompactList}\small\item\em Builds the interference graph. \end{DoxyCompactList}\item 
-void \doxymbox{\hyperlink{class_interference_graph_a6ce7c2145f9c090a0a80ae5fc9eb1545}{create\+Results}} ()
+void \doxymbox{\hyperlink{class_interference_graph_a63e80a653134e26bf61231caa2d2e84d}{update\+Assigned\+Registers}} ()
 \begin{DoxyCompactList}\small\item\em Maps the colors assigned by the graph coloring algorithm back to the webs. \end{DoxyCompactList}\item 
 \doxymbox{\hyperlink{class_graph}{Graph}}$<$ \doxymbox{\hyperlink{struct_web}{Web}} $>$ \& \doxymbox{\hyperlink{class_interference_graph_abf85b56075c3cb68a02775807545c3f6}{get\+Graph}} ()
 \begin{DoxyCompactList}\small\item\em Retrieves the underlying graph object. \end{DoxyCompactList}\item 
@@ -88,20 +88,7 @@ Checks if two distinct webs interfere (i.\+e., their live ranges overlap).
 \begin{DoxyReturn}{Returns}
 True if the webs overlap and interfere, False otherwise. 
 \end{DoxyReturn}
-\Hypertarget{class_interference_graph_a6ce7c2145f9c090a0a80ae5fc9eb1545}\index{InterferenceGraph@{InterferenceGraph}!createResults@{createResults}}
-\index{createResults@{createResults}!InterferenceGraph@{InterferenceGraph}}
-\doxysubsubsection{\texorpdfstring{createResults()}{createResults()}}
-{\footnotesize\ttfamily \label{class_interference_graph_a6ce7c2145f9c090a0a80ae5fc9eb1545} 
-void Interference\+Graph::\+create\+Results (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
-
-
-
-Maps the colors assigned by the graph coloring algorithm back to the webs. 
-
-
-\begin{DoxyItemize}
-\item Updates the assigned\+Register field of each \doxylink{struct_web}{Web} structure based on the color of its corresponding vertex in the graph. 
-\end{DoxyItemize}\Hypertarget{class_interference_graph_abf85b56075c3cb68a02775807545c3f6}\index{InterferenceGraph@{InterferenceGraph}!getGraph@{getGraph}}
+\Hypertarget{class_interference_graph_abf85b56075c3cb68a02775807545c3f6}\index{InterferenceGraph@{InterferenceGraph}!getGraph@{getGraph}}
 \index{getGraph@{getGraph}!InterferenceGraph@{InterferenceGraph}}
 \doxysubsubsection{\texorpdfstring{getGraph()}{getGraph()}}
 {\footnotesize\ttfamily \label{class_interference_graph_abf85b56075c3cb68a02775807545c3f6} 
@@ -127,7 +114,20 @@ Retrieves the vector of webs currently tracked by the interference graph.
 \begin{DoxyReturn}{Returns}
 A reference to the vector of \doxylink{struct_web}{Web} structures. 
 \end{DoxyReturn}
+\Hypertarget{class_interference_graph_a63e80a653134e26bf61231caa2d2e84d}\index{InterferenceGraph@{InterferenceGraph}!updateAssignedRegisters@{updateAssignedRegisters}}
+\index{updateAssignedRegisters@{updateAssignedRegisters}!InterferenceGraph@{InterferenceGraph}}
+\doxysubsubsection{\texorpdfstring{updateAssignedRegisters()}{updateAssignedRegisters()}}
+{\footnotesize\ttfamily \label{class_interference_graph_a63e80a653134e26bf61231caa2d2e84d} 
+void Interference\+Graph::\+update\+Assigned\+Registers (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
 
+
+
+Maps the colors assigned by the graph coloring algorithm back to the webs. 
+
+
+\begin{DoxyItemize}
+\item Updates the assigned\+Register field of each \doxylink{struct_web}{Web} structure based on the color of its corresponding vertex in the graph. 
+\end{DoxyItemize}
 
 The documentation for this class was generated from the following files:\+\begin{DoxyCompactItemize}
 \item 

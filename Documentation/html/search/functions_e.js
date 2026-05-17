@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['_7egraph_0',['~Graph',['../class_graph.html#a43eab1460b5c8ceaa526b40e56a0fb0c',1,'Graph']]]
+  ['writeoutput_0',['writeOutput',['../class_register_allocator.html#aa3978fa8744114e438094dd7da0f3645',1,'RegisterAllocator']]]
 ];
